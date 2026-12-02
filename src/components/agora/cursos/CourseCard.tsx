@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getRequiredLevels, type CourseId } from "@/lib/agora/catalog";
 import { useAgoraProgress } from "@/lib/agora/progress-context";
+import CasoTableroArte from "./CasoTableroArte";
 
 const COURSE_HREF: Record<CourseId, "/agora/talos" | "/agora/caso" | "/agora/arbolito"> = {
   talos: "/agora/talos",
@@ -31,13 +32,10 @@ export default function CourseCard({ courseId, available }: { courseId: CourseId
   return (
     <article className={`agora-curso-tarjeta agora-curso-tarjeta--${courseId}`}>
       <div className="agora-curso-tarjeta__arte">
-        {image ? (
-          <Image src={image} alt="" width={160} height={160} className="agora-curso-tarjeta__imagen" />
+        {courseId === "caso" ? (
+          <CasoTableroArte />
         ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.6" className="agora-curso-tarjeta__icono-generico" aria-hidden="true">
-            <circle cx="10" cy="10" r="6" />
-            <path d="M15 15l6 6" />
-          </svg>
+          image && <Image src={image} alt="" width={160} height={160} className="agora-curso-tarjeta__imagen" />
         )}
         {!available && <span className="agora-curso-tarjeta__etiqueta agora-curso-tarjeta__etiqueta--pronto">{t("proximamente")}</span>}
       </div>
