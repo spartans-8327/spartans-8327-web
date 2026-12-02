@@ -1,5 +1,5 @@
 import ComingSoonCourse from "@/components/agora/ComingSoonCourse";
 
 export default function TalosPage() {
-  return <ComingSoonCourse courseName="El despertar de Talos" />;
+  return <ComingSoonCourse title="El despertar de Talos" />;
 }

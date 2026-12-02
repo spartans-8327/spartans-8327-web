@@ -233,6 +233,23 @@
       "title": "¡Muy pronto en Ágora!",
       "body": "Este curso todavía se está armando. Vuelve en los próximos días para jugarlo.",
       "backToCourses": "Ver otros cursos"
+    },
+    "portada": {
+      "presenta": "Spartans #8327 presenta",
+      "titulo1": "Ágora",
+      "titulo2": "Spartans",
+      "eslogan": "La plaza donde todos aprenden jugando",
+      "jugar": "Jugar",
+      "statCursos": "3 cursos independientes",
+      "statDuracion": "1 hora cada uno",
+      "statGratis": "Gratis",
+      "escuela": "CBTIS 203 · Metepec",
+      "logros": "Logros",
+      "insignias": "Insignias",
+      "progreso": "Progreso",
+      "sonidoActivar": "Activar sonido",
+      "sonidoDesactivar": "Silenciar",
+      "ajustes": "Ajustes"
     }
   }
 }

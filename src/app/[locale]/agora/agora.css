@@ -139,3 +139,216 @@
 .agora__btn:hover {
   transform: translateY(-1px);
 }
+
+/* =====================================================================
+   PORTADA (diseño "Main")
+   ===================================================================== */
+.agora-portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(#3aa6e6 0%, #8fd6f6 52%, #d6f1fb 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Texto con contorno grueso, como en el kit (paint-order + text-stroke). */
+.agora-trazo {
+  font-family: var(--ag-f-titulo);
+  text-transform: uppercase;
+  paint-order: stroke fill;
+  -webkit-text-stroke: clamp(3px, 1vw, 6px) #4a1a0c;
+  text-stroke: clamp(3px, 1vw, 6px) #4a1a0c;
+}
+
+.agora-portada__volver {
+  position: relative;
+  z-index: 2;
+  padding: clamp(10px, 2.4vw, 18px) clamp(14px, 3vw, 26px) 0;
+}
+
+.agora-portada__barra {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 26px);
+}
+
+.agora-portada__iconos {
+  display: flex;
+  gap: clamp(8px, 2vw, 14px);
+}
+
+.agora-portada__icono {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.agora-portada__rb {
+  width: clamp(46px, 9vw, 80px);
+  height: clamp(46px, 9vw, 80px);
+  border-radius: 50%;
+  border: clamp(3px, 0.8vw, 6px) solid #6b3a1a;
+  background: #e9a33b;
+  box-shadow:
+    inset 0 -9px 0 rgba(0, 0, 0, 0.22),
+    inset 0 6px 0 rgba(255, 255, 255, 0.35),
+    0 6px 0 #4a1a0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #4a1a0c;
+  text-decoration: none;
+  cursor: pointer;
+}
+.agora-portada__rb svg {
+  width: 48%;
+  height: 48%;
+}
+
+.agora-portada__lbl {
+  font-size: clamp(0.56rem, 1.5vw, 0.92rem);
+  color: #fff;
+  -webkit-text-stroke: clamp(1.5px, 0.5vw, 3px) #4a1a0c;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .agora-portada__lbl {
+    display: none;
+  }
+}
+
+.agora-portada__hero {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(10px, 2.4vw, 22px);
+  padding: 0 16px;
+}
+
+.agora-portada__presenta {
+  font: 400 clamp(0.74rem, 2.4vw, 1.1rem) var(--ag-f-titulo);
+  color: #fff;
+  background: #4a1a0c;
+  padding: 6px clamp(14px, 3vw, 22px);
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+}
+
+.agora-portada__titulos {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+}
+.agora-portada__titulos h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 13vw, 7rem);
+}
+.agora-portada__titulos h1:first-child {
+  color: #ffd23f;
+}
+.agora-portada__titulos h1:last-child {
+  color: var(--ag-rojo-vivo);
+  font-size: clamp(3.2rem, 15.5vw, 8.6rem);
+  margin-top: -0.04em;
+}
+
+.agora-portada__eslogan {
+  font: 400 clamp(0.92rem, 3vw, 1.5rem) var(--ag-f-titulo);
+  color: #fff;
+  -webkit-text-stroke: clamp(2px, 0.6vw, 4px) #4a1a0c;
+  letter-spacing: 0.02em;
+  max-width: 24ch;
+}
+
+.agora-portada__jugar-envoltura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.agora-portada__jugar {
+  width: clamp(108px, 18vw, 156px);
+  height: clamp(108px, 18vw, 156px);
+  border-radius: 50%;
+  background: #e9a33b;
+  border: clamp(4px, 1vw, 8px) solid #4a1a0c;
+  box-shadow: 0 10px 0 #4a1a0c, inset 0 -10px 0 rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.agora-portada__jugar span {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  background: var(--ag-rojo-vivo);
+  border: clamp(2px, 0.6vw, 5px) solid #4a1a0c;
+  box-shadow:
+    inset 0 10px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -10px 0 rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.agora-portada__jugar svg {
+  width: 42%;
+  height: 42%;
+}
+.agora-portada__jugar-texto {
+  font: 400 clamp(1.1rem, 4vw, 1.9rem) var(--ag-f-titulo);
+  color: #fff;
+  -webkit-text-stroke: clamp(2.5px, 0.7vw, 5px) #4a1a0c;
+}
+
+.agora-portada__pie {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px clamp(16px, 3vw, 24px);
+}
+
+.agora-portada__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  font: 400 clamp(0.72rem, 2.2vw, 1.05rem) var(--ag-f-titulo);
+  color: #fff;
+  background: var(--ag-rojo-vivo);
+  border: clamp(2px, 0.6vw, 5px) solid #4a1a0c;
+  border-radius: 16px;
+  box-shadow: 0 6px 0 #4a1a0c;
+  padding: 8px clamp(14px, 3vw, 26px);
+  letter-spacing: 0.02em;
+}
+.agora-portada__stats .agora-portada__estrella {
+  color: var(--ag-arbolito-dorado);
+}
+
+.agora-portada__escuela {
+  font: 800 0.78rem/1 var(--ag-f-cuerpo);
+  color: #fff;
+  background: rgba(74, 26, 12, 0.85);
+  padding: 6px 12px;
+  border-radius: 10px;
+}
