@@ -25,6 +25,13 @@ export type CourseDef = {
   id: CourseId;
   /** Nombre de la insignia que se gana al completar todos los niveles obligatorios. */
   badgeId: string;
+  /**
+   * false mientras el curso todavía no está construido (fases 2-4). La
+   * pantalla "Elegir curso" usa esta bandera para mostrar "Próximamente" en
+   * vez del botón de jugar — cuando la fase de ese curso esté lista, el
+   * único cambio que hace falta aquí es volverla true.
+   */
+  available: boolean;
   levels: LevelDef[];
 };
 
@@ -32,6 +39,7 @@ export const COURSES: Record<CourseId, CourseDef> = {
   talos: {
     id: "talos",
     badgeId: "forjador-de-talos",
+    available: false,
     levels: [
       { id: "prologo", minutes: 5, baseXp: 20 },
       { id: "ojo", minutes: 7, baseXp: 28 },
@@ -47,6 +55,7 @@ export const COURSES: Record<CourseId, CourseDef> = {
   caso: {
     id: "caso",
     badgeId: "detective-de-datos",
+    available: false,
     levels: [
       { id: "caso0", minutes: 8, baseXp: 32 },
       { id: "reporte", minutes: 8, baseXp: 32 },
@@ -61,6 +70,7 @@ export const COURSES: Record<CourseId, CourseDef> = {
   arbolito: {
     id: "arbolito",
     badgeId: "entrenador-de-ia",
+    available: false,
     levels: [
       { id: "prologo", minutes: 5, baseXp: 20 },
       { id: "primeras-clases", minutes: 8, baseXp: 32 },

@@ -265,6 +265,46 @@
       "debugDescripcion": "Estos botones no aparecen en la página publicada — solo sirven para probar insignias y rangos sin jugar los niveles reales.",
       "debugCompletarCurso": "Completar {curso} (prueba)",
       "debugEstadoTitulo": "Progreso guardado ahora mismo"
+    },
+    "navbar": {
+      "inicio": "Inicio",
+      "certificados": "Certificados",
+      "cursos": "Cursos",
+      "progreso": "Progreso",
+      "ajustes": "Ajustes",
+      "volver": "Spartans 8327"
+    },
+    "badges": {
+      "forjador-de-talos": "Forjador de Talos",
+      "detective-de-datos": "Detective de datos",
+      "entrenador-de-ia": "Entrenador de IA",
+      "leyenda-del-agora": "Leyenda del Ágora"
+    },
+    "cursos": {
+      "titulo": "Elige tu misión",
+      "ayuda": "Cada curso es independiente: empieza por el que quieras",
+      "nivel": "Nivel",
+      "xpTotal": "XP total",
+      "estrellas": "Estrellas",
+      "proximamente": "Próximamente",
+      "jugar": "Jugar",
+      "continuar": "Continuar",
+      "repetir": "Repetir",
+      "niveles": "{completados} / {total} niveles",
+      "insigniasTitulo": "Insignias por ganar",
+      "insigniaPendiente": "Pendiente",
+      "talos": {
+        "nombre": "El despertar de Talos",
+        "subtitulo": "Arduino con bloques · 10+ · 75 min"
+      },
+      "caso": {
+        "nombre": "Expediente 8327",
+        "subtitulo": "SQL detective · 14+ · 70 min"
+      },
+      "arbolito": {
+        "nombre": "El arbolito que aprendió a ver",
+        "subtitulo": "Visión artificial · 11+ · 70 min"
+      }
     }
   }
 }

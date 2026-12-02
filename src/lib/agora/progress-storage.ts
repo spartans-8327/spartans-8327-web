@@ -143,6 +143,30 @@ export function getTotalXp(progress: AgoraProgress): number {
   return COURSE_IDS.reduce((sum, id) => sum + getCourseXp(progress, id), 0);
 }
 
+/** Estrellas totales ganadas, sumando los 3 cursos. */
+export function getTotalStars(progress: AgoraProgress): number {
+  return COURSE_IDS.reduce((sum, id) => {
+    const levels = Object.values(progress.courses[id].levels);
+    return sum + levels.reduce((s, l) => s + l.stars, 0);
+  }, 0);
+}
+
+/**
+ * "Nivel" global puramente cosmético (no es un rango ni desbloquea nada,
+ * a diferencia del rango por curso): sube cada 100 XP acumulada entre los
+ * 3 cursos.
+ */
+export function getGlobalLevel(progress: AgoraProgress): number {
+  return Math.floor(getTotalXp(progress) / 100) + 1;
+}
+
+/** Cuántos niveles obligatorios de un curso ya se completaron (stars >= 1). */
+export function getCourseCompletedCount(progress: AgoraProgress, courseId: CourseId): number {
+  const required = getRequiredLevels(courseId);
+  const levels = progress.courses[courseId].levels;
+  return required.filter((l) => !!levels[l.id]).length;
+}
+
 export function isCourseComplete(progress: AgoraProgress, courseId: CourseId): boolean {
   const required = getRequiredLevels(courseId);
   const levels = progress.courses[courseId].levels;

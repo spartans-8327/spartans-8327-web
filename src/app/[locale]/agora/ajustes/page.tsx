@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import BackToSiteLink from "@/components/agora/BackToSiteLink";
 import { useAgoraProgress } from "@/lib/agora/progress-context";
 import AgoraDebugPanel from "@/components/agora/AgoraDebugPanel";
+import AgoraNavBar from "@/components/agora/AgoraNavBar";
 
 export default function AjustesPage() {
   const t = useTranslations("agora.ajustes");
@@ -15,10 +14,7 @@ export default function AjustesPage() {
 
   return (
     <div className="agora__pantalla agora-ajustes">
-      <div style={{ position: "absolute", left: 20, top: 20 }}>
-        <BackToSiteLink />
-      </div>
-
+      <div className="agora-ajustes__centro">
       <div className="agora-ajustes__tarjeta">
         <h1>{t("titulo")}</h1>
 
@@ -66,11 +62,10 @@ export default function AjustesPage() {
         </section>
 
         <AgoraDebugPanel />
-
-        <Link href="/agora" className="agora__btn agora__btn--secundario">
-          ← Ágora
-        </Link>
       </div>
+      </div>
+
+      <AgoraNavBar />
     </div>
   );
 }

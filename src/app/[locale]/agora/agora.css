@@ -152,11 +152,17 @@
    ===================================================================== */
 .agora-ajustes {
   display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--ag-azul) 0%, var(--ag-contorno) 100%);
+  color: #fff;
+}
+.agora-ajustes__centro {
+  flex: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: clamp(70px, 10vw, 100px) 16px 32px;
-  background: linear-gradient(180deg, var(--ag-azul) 0%, var(--ag-contorno) 100%);
-  color: #fff;
 }
 .agora-ajustes__tarjeta {
   width: 100%;
@@ -222,6 +228,299 @@
   gap: 10px;
   flex-wrap: wrap;
 }
+/* =====================================================================
+   CURSOS — "Elige tu misión"
+   ===================================================================== */
+.agora-cursos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #fff;
+  background-color: var(--ag-azul);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 56px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 56px);
+}
+.agora-cursos__centro {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) clamp(32px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+.agora-cursos__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.agora-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.agora-stats-bar__pastilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 8px;
+  background: #0f1f4d;
+  border: 3px solid var(--ag-contorno);
+  border-radius: 12px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3);
+  font-family: var(--ag-f-titulo);
+  font-size: 1.05rem;
+}
+.agora-stats-bar__pastilla svg {
+  width: 26px;
+  height: 26px;
+}
+.agora-stats-bar__pastilla--nivel {
+  background: var(--ag-rojo-vivo);
+}
+.agora-stats-bar__nivel-numero,
+.agora-stats-bar__xp-numero {
+  font-size: 1.2rem;
+}
+
+.agora-cursos__titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.agora-cursos__titulo h1 {
+  margin: 0;
+  font-family: var(--ag-f-titulo);
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+  -webkit-text-stroke: clamp(3px, 0.8vw, 5px) var(--ag-contorno);
+  paint-order: stroke fill;
+}
+.agora-cursos__titulo p {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  background: var(--ag-arbolito-dorado);
+  border: 3px solid var(--ag-contorno);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--ag-contorno);
+}
+
+.agora-cursos__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.agora-curso-tarjeta {
+  display: flex;
+  flex-direction: column;
+  border: 5px solid var(--ag-contorno);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #1a3170;
+  box-shadow: 0 8px 0 var(--ag-contorno);
+}
+.agora-curso-tarjeta__arte {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 10px;
+}
+.agora-curso-tarjeta--talos .agora-curso-tarjeta__arte {
+  background: linear-gradient(180deg, #e9a33b 0%, var(--ag-talos) 100%);
+}
+.agora-curso-tarjeta--caso .agora-curso-tarjeta__arte {
+  background: linear-gradient(180deg, #3a2a6a 0%, var(--ag-caso-fondo) 100%);
+}
+.agora-curso-tarjeta--arbolito .agora-curso-tarjeta__arte {
+  background: linear-gradient(180deg, #0e2a5a 0%, var(--ag-arbolito-fondo) 100%);
+}
+.agora-curso-tarjeta__imagen {
+  height: 100%;
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25));
+}
+.agora-curso-tarjeta__icono-generico {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+.agora-curso-tarjeta__etiqueta {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-family: var(--ag-f-titulo);
+  font-size: 0.86rem;
+  padding: 3px 10px;
+  border: 3px solid var(--ag-contorno);
+  border-radius: 10px;
+}
+.agora-curso-tarjeta__etiqueta--pronto {
+  background: #eaf4ff;
+  color: #0e2a5a;
+}
+.agora-curso-tarjeta__info {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.agora-curso-tarjeta__info h3 {
+  margin: 0;
+  font-family: var(--ag-f-titulo);
+  font-size: 1.5rem;
+  -webkit-text-stroke: 2.5px var(--ag-contorno);
+  paint-order: stroke fill;
+}
+.agora-curso-tarjeta__subtitulo {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #b9c8f2;
+}
+.agora-curso-tarjeta__progreso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ag-arbolito-dorado);
+}
+.agora-curso-tarjeta__barra {
+  flex: 1;
+  height: 14px;
+  background: var(--ag-contorno);
+  border-radius: 7px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.agora-curso-tarjeta__barra-relleno {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--ag-arbolito-dorado);
+  min-width: 2%;
+}
+.agora-curso-tarjeta__boton {
+  justify-content: center;
+  margin-top: 4px;
+  text-align: center;
+}
+.agora-curso-tarjeta__boton--deshabilitado {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: default;
+}
+
+.agora-insignias h2 {
+  margin: 0 0 10px;
+  font-family: var(--ag-f-titulo);
+  font-size: 1.1rem;
+  -webkit-text-stroke: 1.5px var(--ag-contorno);
+  paint-order: stroke fill;
+}
+.agora-insignias__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.agora-insignias__slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 68px;
+  padding: 0 14px;
+  border: 3px solid var(--ag-contorno);
+  border-radius: 14px;
+  background: #22408a;
+  color: #b9c8f2;
+}
+.agora-insignias__slot svg {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.agora-insignias__slot--ganada {
+  background: var(--ag-arbolito-dorado);
+  color: var(--ag-contorno);
+}
+.agora-insignias__slot div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.agora-insignias__nombre {
+  font-family: var(--ag-f-titulo);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.agora-insignias__estado {
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+/* =====================================================================
+   BARRA DE NAVEGACIÓN DE ÁGORA (pantallas "hub": Cursos, Progreso, Ajustes, Certificados)
+   ===================================================================== */
+.agora-navbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 3vw, 36px);
+  overflow-x: auto;
+  background: #0f1d45;
+  border-top: 4px solid var(--ag-contorno);
+  padding: 10px clamp(12px, 3vw, 24px);
+}
+.agora-navbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  color: #b9c8f2;
+  font-family: var(--ag-f-titulo);
+  font-size: clamp(0.68rem, 1.6vw, 0.82rem);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 2px;
+}
+.agora-navbar__item svg {
+  width: clamp(22px, 4vw, 28px);
+  height: clamp(22px, 4vw, 28px);
+}
+.agora-navbar__item[aria-current="page"] {
+  color: #fff;
+}
+.agora-navbar__item--salir {
+  color: var(--ag-arbolito-dorado);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: clamp(10px, 3vw, 20px);
+  margin-left: 4px;
+}
+
 .agora-ajustes__debug-json {
   width: 100%;
   max-height: 260px;

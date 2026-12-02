@@ -14,7 +14,10 @@ import {
   type AgoraProgress,
   clearProgress,
   createDefaultProgress,
+  getCourseCompletedCount,
   getCourseXp,
+  getGlobalLevel,
+  getTotalStars,
   getTotalXp,
   isLevelUnlocked as computeIsLevelUnlocked,
   loadProgress,
@@ -27,8 +30,11 @@ type AgoraProgressContextValue = {
   /** false hasta que se terminó de leer localStorage (ver comentario en cart-context.tsx). */
   isHydrated: boolean;
   totalXp: number;
+  totalStars: number;
+  globalLevel: number;
   getCourseXp: (courseId: CourseId) => number;
   getCourseRank: (courseId: CourseId) => Rank;
+  getCourseCompletedCount: (courseId: CourseId) => number;
   isLevelUnlocked: (courseId: CourseId, levelIndex: number) => boolean;
   recordLevelResult: (
     courseId: CourseId,
@@ -80,15 +86,24 @@ export function AgoraProgressProvider({ children }: { children: ReactNode }) {
     (courseId: CourseId, levelIndex: number) => computeIsLevelUnlocked(progress, courseId, levelIndex),
     [progress]
   );
+  const getCourseCompletedCountFn = useCallback(
+    (courseId: CourseId) => getCourseCompletedCount(progress, courseId),
+    [progress]
+  );
 
   const totalXp = useMemo(() => getTotalXp(progress), [progress]);
+  const totalStars = useMemo(() => getTotalStars(progress), [progress]);
+  const globalLevel = useMemo(() => getGlobalLevel(progress), [progress]);
 
   const value: AgoraProgressContextValue = {
     progress,
     isHydrated,
     totalXp,
+    totalStars,
+    globalLevel,
     getCourseXp: getCourseXpFn,
     getCourseRank: getCourseRankFn,
+    getCourseCompletedCount: getCourseCompletedCountFn,
     isLevelUnlocked: isLevelUnlockedFn,
     recordLevelResult: recordLevelResultFn,
     resetProgress,
