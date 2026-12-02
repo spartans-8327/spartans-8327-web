@@ -21,6 +21,7 @@ const CHAPTER: Record<string, string> = {
   sponsors: "10",
   store: "11",
   contact: "12",
+  agora: "13",
 };
 
 export default function Header() {

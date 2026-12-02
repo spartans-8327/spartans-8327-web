@@ -1,0 +1,1 @@
+Toma una captura de cada pantalla del canvas y guárdala aquí con el mismo nombre que su diseño (por ejemplo Main.png, TalosNivel.png).

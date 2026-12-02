@@ -12,7 +12,12 @@ import { routing } from "@/i18n/routing";
 import { CartProvider } from "@/lib/cart-context";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HideOnAgora from "@/components/agora/HideOnAgora";
 import "../globals.css";
+
+const siteUrl = process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "http://localhost:3000";
 
 const display = Big_Shoulders({
   variable: "--font-display",
@@ -57,6 +62,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home.hero" });
   return {
+    metadataBase: new URL(siteUrl),
     title: `Spartans 8327 — ${t("headline")}`,
     description: t("sub"),
   };
@@ -89,11 +95,15 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <CartProvider>
-            <Header />
+            <HideOnAgora>
+              <Header />
+            </HideOnAgora>
             <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}
             </main>
-            <Footer />
+            <HideOnAgora>
+              <Footer />
+            </HideOnAgora>
           </CartProvider>
         </NextIntlClientProvider>
       </body>

@@ -12,6 +12,7 @@
     "sponsors": "Sponsors",
     "store": "Store",
     "contact": "Contact",
+    "agora": "Ágora",
     "cart": "Cart",
     "menu": "Menu",
     "closeMenu": "Close menu",
@@ -221,5 +222,17 @@
     "siteMap": "Site map",
     "connect": "Follow us",
     "rights": "Spartans 8327 · CBTIS 203 · Metepec, State of Mexico"
+  },
+  "agora": {
+    "meta": {
+      "title": "Ágora Spartans — cursos STEM gratuitos",
+      "description": "Tres cursos STEM gratuitos de ~1 hora, gamificados como videojuego: Arduino con bloques, SQL detective y visión artificial. Un proyecto de Spartans 8327, CBTIS 203."
+    },
+    "backToSite": "Volver a Spartans 8327",
+    "comingSoon": {
+      "title": "¡Muy pronto en Ágora!",
+      "body": "Este curso todavía se está armando. Vuelve en los próximos días para jugarlo.",
+      "backToCourses": "Ver otros cursos"
+    }
   }
 }

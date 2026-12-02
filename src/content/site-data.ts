@@ -22,6 +22,7 @@ export const NAV_ROUTES = [
   { slug: "patrocinadores", key: "sponsors" },
   { slug: "tienda", key: "store" },
   { slug: "contacto", key: "contact" },
+  { slug: "agora", key: "agora" },
 ] as const;
 
 // El equipo se fundó el 21 de agosto de 2012. Esta fecha es distinta de "cuándo

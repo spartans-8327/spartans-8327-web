@@ -1,0 +1,141 @@
+/*
+  ÁGORA SPARTANS — hoja de estilos propia.
+  Solo se importa desde src/app/[locale]/agora/layout.tsx, así que nunca llega
+  al resto del sitio. Paleta y tipografías: ver docs/agora-kit/LEEME.md.
+*/
+
+.agora {
+  /* Tipografías (variables generadas por next/font en agora/layout.tsx) */
+  --ag-f-titulo: var(--font-agora-titulo), 'Arial Rounded MT Bold', sans-serif;
+  --ag-f-cuerpo: var(--font-agora-cuerpo), 'Helvetica Neue', Arial, sans-serif;
+  --ag-f-certificado: var(--font-agora-certificado), Georgia, serif;
+  --ag-f-firma: var(--font-agora-firma), cursive;
+  --ag-f-victoria: var(--font-agora-victoria), Impact, sans-serif;
+  --ag-f-comic: var(--font-agora-comic), Impact, sans-serif;
+  --ag-f-neon: var(--font-agora-neon), Impact, sans-serif;
+  --ag-f-maquina: var(--font-agora-maquina), 'Courier New', monospace;
+  --ag-f-terminal: var(--font-agora-terminal), 'Courier New', monospace;
+  --ag-f-holograma: var(--font-agora-holograma), 'Courier New', monospace;
+
+  /* Colores por curso */
+  --ag-talos: #a8432a;
+  --ag-talos-fondo: #2b1610;
+  --ag-talos-bronce: #d0843a;
+  --ag-caso: #6a2c8c;
+  --ag-caso-fondo: #1d1240;
+  --ag-caso-rosa: #ff2d78;
+  --ag-caso-cian: #33e1ff;
+  --ag-arbolito: #1f6b45;
+  --ag-arbolito-fondo: #0b1430;
+  --ag-arbolito-dorado: #ffd23f;
+
+  /* Menú y chrome común del videojuego */
+  --ag-azul: #2b51a0;
+  --ag-contorno: #0a1533;
+  --ag-amarillo: #ffd23f;
+  --ag-verde: #3cc65a;
+
+  /* Certificado */
+  --ag-pergamino-1: #fffaf0;
+  --ag-pergamino-2: #ead6ad;
+  --ag-tinta: #3b2a1e;
+  --ag-dorado: #b8893a;
+
+  /* Rojo espartano */
+  --ag-rojo: #d7141a;
+  --ag-rojo-vivo: #e23b26;
+
+  color-scheme: normal;
+  font-family: var(--ag-f-cuerpo);
+  min-height: 100vh;
+}
+
+.agora *,
+.agora *::before,
+.agora *::after {
+  box-sizing: border-box;
+}
+
+.agora a {
+  color: inherit;
+}
+
+/* Pantallas de juego a pantalla completa (portada, mapas, niveles...) */
+.agora__pantalla {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Enlace fijo para volver al sitio principal de Spartans 8327 — siempre
+   visible, porque dentro de /agora no está el menú del sitio. */
+.agora__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 21, 51, 0.72);
+  color: #fff;
+  font: 700 0.78rem/1 var(--ag-f-cuerpo);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.agora__volver:hover {
+  background: rgba(10, 21, 51, 0.92);
+  border-color: #fff;
+}
+
+/* Pantalla "muy pronto" para los cursos que todavía no existen */
+.agora__pronto {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 32px 20px;
+  background: linear-gradient(180deg, var(--ag-azul) 0%, var(--ag-contorno) 100%);
+  color: #fff;
+}
+.agora__pronto h1 {
+  font-family: var(--ag-f-titulo);
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.agora__pronto p {
+  max-width: 46ch;
+  font-size: 1.05rem;
+  font-weight: 700;
+  opacity: 0.9;
+  margin: 0;
+}
+.agora__pronto .agora__btn {
+  margin-top: 6px;
+}
+
+.agora__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border: 4px solid var(--ag-contorno);
+  border-radius: 14px;
+  background: var(--ag-azul);
+  color: #fff;
+  font: 400 1.1rem/1 var(--ag-f-titulo);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow:
+    inset 0 -6px 0 rgba(0, 0, 0, 0.22),
+    inset 0 4px 0 rgba(255, 255, 255, 0.35),
+    0 5px 0 var(--ag-contorno);
+}
+.agora__btn:hover {
+  transform: translateY(-1px);
+}
