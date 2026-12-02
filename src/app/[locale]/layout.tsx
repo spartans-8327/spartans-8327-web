@@ -15,9 +15,18 @@ import Footer from "@/components/Footer";
 import HideOnAgora from "@/components/agora/HideOnAgora";
 import "../globals.css";
 
-const siteUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "http://localhost:3000";
+// En producción usamos el dominio público del proyecto
+// (VERCEL_PROJECT_PRODUCTION_URL, p. ej. spartans-8327-web.vercel.app), no
+// VERCEL_URL — esa es la URL única de CADA deployment y en producción puede
+// quedar protegida, lo que rompería la imagen al compartir en WhatsApp/
+// Instagram. VERCEL_URL sí sirve para las vistas previas: cada una necesita
+// su propia URL para que la imagen de esa preview cargue correctamente.
+const siteUrl =
+  process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000";
 
 const display = Big_Shoulders({
   variable: "--font-display",
