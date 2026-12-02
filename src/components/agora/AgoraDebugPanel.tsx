@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAgoraProgress } from "@/lib/agora/progress-context";
 import { COURSE_IDS, getRequiredLevels, type CourseId } from "@/lib/agora/catalog";
+import VictoryScreen from "@/components/agora/VictoryScreen";
 
 const COURSE_LABELS: Record<CourseId, string> = {
   talos: "Talos",
@@ -23,6 +25,7 @@ export default function AgoraDebugPanel() {
 function AgoraDebugPanelContent() {
   const t = useTranslations("agora.ajustes");
   const { progress, recordLevelResult, totalXp } = useAgoraProgress();
+  const [showVictory, setShowVictory] = useState(false);
 
   function completeCourse(courseId: CourseId) {
     for (const level of getRequiredLevels(courseId)) {
@@ -45,11 +48,30 @@ function AgoraDebugPanelContent() {
             {t("debugCompletarCurso", { curso: COURSE_LABELS[courseId] })}
           </button>
         ))}
+        <button type="button" className="agora__btn agora__btn--secundario" onClick={() => setShowVictory(true)}>
+          {t("debugVerVictoria")}
+        </button>
       </div>
 
       <h3>{t("debugEstadoTitulo")}</h3>
       <p>Total XP: {totalXp}</p>
       <pre className="agora-ajustes__debug-json">{JSON.stringify(progress, null, 2)}</pre>
+
+      {showVictory && (
+        <div className="agora-ajustes__debug-overlay">
+          <VictoryScreen
+            courseId="talos"
+            levelLabel="Nivel 2 · El latido de Talos"
+            stars={2}
+            xpEarned={32}
+            elapsedSeconds={402}
+            hintsUsed={1}
+            newBadgeLabel="Forjador de Talos"
+            onNextLevel={() => setShowVictory(false)}
+            onRetry={() => setShowVictory(false)}
+          />
+        </div>
+      )}
     </section>
   );
 }

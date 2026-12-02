@@ -473,6 +473,351 @@
 }
 
 /* =====================================================================
+   VICTORIA — "¡Nivel superado!"
+   ===================================================================== */
+.agora-victoria {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--ag-rojo);
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.16) 2.2px, transparent 2.8px);
+  background-size: 16px 16px;
+  color: #fff;
+  font-family: var(--ag-f-cuerpo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 56px) 16px;
+}
+.agora-victoria__forma {
+  position: absolute;
+  z-index: 0;
+}
+.agora-victoria__forma--1 {
+  left: -80px;
+  top: -40px;
+  width: 60%;
+  max-width: 760px;
+  height: 45%;
+  background: #111;
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 0 86%);
+}
+.agora-victoria__forma--2 {
+  left: 40%;
+  top: 0;
+  width: 7%;
+  min-width: 36px;
+  height: 100%;
+  background: #fff;
+  clip-path: polygon(40% 0, 100% 0, 30% 100%, 0 100%);
+}
+.agora-victoria__forma--3 {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22%;
+  background: #111;
+  clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+}
+.agora-victoria__casco {
+  position: absolute;
+  right: 2%;
+  top: 2%;
+  width: clamp(160px, 24vw, 340px);
+  transform: rotate(8deg);
+  z-index: 0;
+}
+@media (max-width: 760px) {
+  .agora-victoria__casco {
+    display: none;
+  }
+}
+
+.agora-victoria__contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+  text-align: center;
+}
+.agora-victoria__titulo {
+  font-family: var(--ag-f-victoria);
+  letter-spacing: 1px;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+}
+.agora-victoria__titulo span {
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+}
+.agora-victoria__titulo-2 {
+  color: #111;
+  background: #fff;
+  padding: 2px 20px 6px;
+  margin-top: 4px;
+  align-self: center;
+}
+.agora-victoria__nivel-tag {
+  margin: 0;
+  font-family: var(--ag-f-victoria);
+  font-size: clamp(0.9rem, 2.4vw, 1.3rem);
+  background: var(--ag-rojo);
+  border: 3px solid #fff;
+  padding: 6px 18px;
+  letter-spacing: 0.5px;
+}
+
+.agora-victoria__cuerpo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+.agora-victoria__estrellas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+}
+.agora-victoria__estrellas svg {
+  width: clamp(60px, 10vw, 100px);
+  height: clamp(60px, 10vw, 100px);
+}
+.agora-victoria__estrellas svg:nth-child(2) {
+  width: clamp(72px, 12vw, 120px);
+  height: clamp(72px, 12vw, 120px);
+}
+
+.agora-victoria__botin {
+  background: #111;
+  padding: 16px 18px 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  clip-path: polygon(0 3%, 100% 0, 98% 100%, 2% 97%);
+}
+.agora-victoria__botin-titulo {
+  margin: 0;
+  font-family: var(--ag-f-victoria);
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: var(--ag-rojo-vivo);
+}
+.agora-victoria__botin-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #111;
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 2% 100%);
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+.agora-victoria__botin-valor {
+  font-family: var(--ag-f-victoria);
+  font-size: 1.3rem;
+  min-width: 70px;
+}
+.agora-victoria__botin-valor--xp {
+  color: var(--ag-rojo);
+}
+.agora-victoria__botin-fila--insignia {
+  background: var(--ag-arbolito-dorado);
+}
+.agora-victoria__botin-fila--insignia svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.agora-victoria__rango {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.agora-victoria__rango-fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--ag-f-victoria);
+}
+.agora-victoria__rango-fila strong {
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+  color: var(--ag-arbolito-dorado);
+}
+.agora-victoria__rango-barra {
+  height: 18px;
+  background: #fff;
+  padding: 3px;
+  box-sizing: border-box;
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+}
+.agora-victoria__rango-relleno {
+  height: 100%;
+  background: #111;
+}
+.agora-victoria__rango span {
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+
+.agora-victoria__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+.agora-victoria__boton {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 58px;
+  padding: 0 20px;
+  border: 0;
+  font-family: var(--ag-f-victoria);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  letter-spacing: 1px;
+  cursor: pointer;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+.agora-victoria__boton svg {
+  width: 22px;
+  height: 22px;
+}
+.agora-victoria__boton--principal {
+  background: #fff;
+  color: #111;
+}
+.agora-victoria__boton--secundario {
+  background: #111;
+  color: #fff;
+  flex-direction: column;
+  gap: 0;
+  padding-block: 6px;
+}
+.agora-victoria__boton--secundario span {
+  font-family: var(--ag-f-cuerpo);
+  font-weight: 900;
+  font-size: 0.72rem;
+  color: var(--ag-arbolito-dorado);
+  letter-spacing: 0;
+}
+
+/* =====================================================================
+   PROGRESO — por curso: rango, XP y estrellas de cada nivel
+   ===================================================================== */
+.agora-progreso__cursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.agora-progreso-curso {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px 20px;
+  border: 4px solid var(--ag-contorno);
+  border-radius: 18px;
+  background: #1a3170;
+  border-top: 8px solid var(--acento, var(--ag-rojo-vivo));
+}
+.agora-progreso-curso h3 {
+  margin: 0;
+  font-family: var(--ag-f-titulo);
+  font-size: 1.3rem;
+}
+.agora-progreso-curso__rango {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.agora-progreso-curso__rango-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ag-f-titulo);
+}
+.agora-progreso-curso__rango-fila strong {
+  font-size: 1.1rem;
+  color: var(--ag-arbolito-dorado);
+}
+.agora-progreso-curso__rango-fila span {
+  font-size: 0.9rem;
+  color: #b9c8f2;
+}
+.agora-progreso-curso__barra {
+  height: 14px;
+  background: var(--ag-contorno);
+  border-radius: 7px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.agora-progreso-curso__barra-relleno {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--acento, var(--ag-arbolito-dorado));
+  min-width: 2%;
+}
+.agora-progreso-curso__niveles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.agora-progreso-nivel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  padding: 8px 4px;
+  background: #22408a;
+  border: 2px solid var(--ag-contorno);
+  border-radius: 10px;
+  color: #b9c8f2;
+}
+.agora-progreso-nivel--bonus {
+  border-style: dashed;
+  opacity: 0.85;
+}
+.agora-progreso-nivel--bloqueado {
+  opacity: 0.55;
+}
+.agora-progreso-nivel svg {
+  width: 20px;
+  height: 20px;
+}
+.agora-progreso-nivel__estrellas {
+  display: flex;
+  gap: 1px;
+}
+.agora-progreso-nivel__estrellas svg {
+  width: 13px;
+  height: 13px;
+}
+.agora-progreso-nivel__nombre {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================================
    BARRA DE NAVEGACIÓN DE ÁGORA (pantallas "hub": Cursos, Progreso, Ajustes, Certificados)
    ===================================================================== */
 .agora-navbar {
@@ -515,6 +860,12 @@
   margin-left: 4px;
 }
 
+.agora-ajustes__debug-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+}
 .agora-ajustes__debug-json {
   width: 100%;
   max-height: 260px;

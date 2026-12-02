@@ -118,6 +118,27 @@ export function getCourseXpToNextRank(courseId: CourseId, xpEarned: number): num
   return Math.max(0, Math.ceil(nextThreshold - xpEarned));
 }
 
+export type CourseRankProgress = {
+  rank: Rank;
+  /** 0 a 100: qué tan avanzado está DENTRO del tramo del rango actual (no de la XP total del curso). */
+  progressPct: number;
+};
+
+/**
+ * Todo lo que hace falta para dibujar la barra de rango de un curso
+ * (VictoryScreen y la pantalla de Progreso comparten esta cuenta, para que
+ * no se desincronicen si algún día cambian los cortes de 40%/80%).
+ */
+export function getCourseRankProgress(courseId: CourseId, xpEarned: number): CourseRankProgress {
+  const max = getCourseMaxXp(courseId);
+  const rank = getCourseRank(courseId, xpEarned);
+  if (rank === "leyenda") return { rank, progressPct: 100 };
+  const rangeStart = rank === "agente" ? max * 0.4 : 0;
+  const rangeEnd = rank === "aprendiz" ? max * 0.4 : max * 0.8;
+  const progressPct = Math.max(0, Math.min(100, Math.round(((xpEarned - rangeStart) / (rangeEnd - rangeStart)) * 100)));
+  return { rank, progressPct };
+}
+
 /** Costo en XP de pedir una pista (docs/agora-kit/cursos.md). */
 export const HINT_XP_COST = 10;
 

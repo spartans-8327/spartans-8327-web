@@ -264,6 +264,7 @@
       "debugTitulo": "Panel de prueba (solo en desarrollo)",
       "debugDescripcion": "Estos botones no aparecen en la página publicada — solo sirven para probar insignias y rangos sin jugar los niveles reales.",
       "debugCompletarCurso": "Completar {curso} (prueba)",
+      "debugVerVictoria": "Ver pantalla de Victoria (ejemplo)",
       "debugEstadoTitulo": "Progreso guardado ahora mismo"
     },
     "navbar": {
@@ -280,6 +281,25 @@
       "entrenador-de-ia": "Entrenador de IA",
       "leyenda-del-agora": "Leyenda del Ágora"
     },
+    "rangos": {
+      "aprendiz": "Aprendiz",
+      "agente": "Agente",
+      "leyenda": "Leyenda"
+    },
+    "victoria": {
+      "titulo1": "¡Nivel",
+      "titulo2": "superado!",
+      "xpGanada": "XP ganada",
+      "tiempo": "Tiempo",
+      "pistasUsadas": "Pistas usadas: {n}",
+      "insigniaNueva": "Insignia nueva: {nombre}",
+      "rango": "Rango",
+      "xpParaSiguiente": "{xp} XP para {rango}",
+      "yaLeyenda": "¡Ya eres Leyenda en este curso!",
+      "siguienteNivel": "Siguiente nivel",
+      "repetir": "Repetir",
+      "repetirAyuda": "por más estrellas"
+    },
     "cursos": {
       "titulo": "Elige tu misión",
       "ayuda": "Cada curso es independiente: empieza por el que quieras",
@@ -295,16 +315,53 @@
       "insigniaPendiente": "Pendiente",
       "talos": {
         "nombre": "El despertar de Talos",
-        "subtitulo": "Arduino con bloques · 10+ · 75 min"
+        "subtitulo": "Arduino con bloques · 10+ · 75 min",
+        "niveles": {
+          "prologo": "Prólogo",
+          "ojo": "El ojo",
+          "latido": "El latido",
+          "senales": "Las señales",
+          "tacto": "El tacto",
+          "voz": "La voz",
+          "vista": "La vista",
+          "jefe": "Jefe final",
+          "cierre": "Cierre"
+        }
       },
       "caso": {
         "nombre": "Expediente 8327",
-        "subtitulo": "SQL detective · 14+ · 70 min"
+        "subtitulo": "SQL detective · 14+ · 70 min",
+        "niveles": {
+          "caso0": "Caso 0",
+          "reporte": "El reporte",
+          "testigos": "Los testigos",
+          "gafetes": "Los gafetes",
+          "patron": "El patrón",
+          "cruzar-pistas": "Cruzar pistas",
+          "acusacion": "Acusación",
+          "bonus": "Bonus"
+        }
       },
       "arbolito": {
         "nombre": "El arbolito que aprendió a ver",
-        "subtitulo": "Visión artificial · 11+ · 70 min"
+        "subtitulo": "Visión artificial · 11+ · 70 min",
+        "niveles": {
+          "prologo": "Prólogo",
+          "primeras-clases": "Primeras clases",
+          "ensename-a-ver": "Enséñale a ver",
+          "mas-luces": "Más luces",
+          "modelo-se-equivoca": "El modelo se equivoca",
+          "sin-falsas-alarmas": "Sin falsas alarmas",
+          "jefe": "Jefe final",
+          "cierre": "Cierre",
+          "bonus": "Bonus"
+        }
       }
+    },
+    "progreso": {
+      "titulo": "Mi progreso",
+      "xpGlobalAviso": "La XP total se suma entre los 3 cursos, pero no desbloquea nada.",
+      "nivelBloqueado": "Nivel bloqueado"
     }
   }
 }
