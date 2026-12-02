@@ -250,6 +250,21 @@
       "sonidoActivar": "Activar sonido",
       "sonidoDesactivar": "Silenciar",
       "ajustes": "Ajustes"
+    },
+    "ajustes": {
+      "titulo": "Ajustes",
+      "reiniciarTitulo": "Reiniciar progreso",
+      "reiniciarDescripcion": "Borra tus estrellas, tu XP y tus insignias de los 3 cursos en este navegador. No se puede deshacer.",
+      "reiniciarBoton": "Reiniciar progreso",
+      "confirmarTitulo": "¿Seguro que quieres reiniciar?",
+      "confirmarDescripcion": "Vas a borrar todo tu progreso de Ágora en este navegador. No hay forma de recuperarlo.",
+      "confirmarSi": "Sí, borrar todo",
+      "confirmarNo": "Cancelar",
+      "reiniciadoAviso": "Tu progreso se reinició.",
+      "debugTitulo": "Panel de prueba (solo en desarrollo)",
+      "debugDescripcion": "Estos botones no aparecen en la página publicada — solo sirven para probar insignias y rangos sin jugar los niveles reales.",
+      "debugCompletarCurso": "Completar {curso} (prueba)",
+      "debugEstadoTitulo": "Progreso guardado ahora mismo"
     }
   }
 }

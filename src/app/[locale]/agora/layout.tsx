@@ -12,6 +12,7 @@ import {
   VT323,
   Share_Tech_Mono,
 } from "next/font/google";
+import { AgoraProgressProvider } from "@/lib/agora/progress-context";
 import "./agora.css";
 
 // Tipografías exclusivas de Ágora. Al vivir en este layout (no en el layout
@@ -121,5 +122,9 @@ export async function generateMetadata({
 }
 
 export default function AgoraLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`agora ${agoraFontVars}`}>{children}</div>;
+  return (
+    <div className={`agora ${agoraFontVars}`}>
+      <AgoraProgressProvider>{children}</AgoraProgressProvider>
+    </div>
+  );
 }
