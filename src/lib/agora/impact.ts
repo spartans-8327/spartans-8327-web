@@ -22,3 +22,17 @@ export function reportCourseCompleted(courseId: CourseId) {
     /* sin almacenamiento: no se cuenta */
   }
 }
+
+// Aviso anónimo de «se emitió un certificado» — solo manda el curso y el
+// folio, nunca el nombre. Quien llama (certificado/[curso]/page.tsx) es
+// responsable de invocar esto una sola vez por folio (ver
+// certificates-storage.ts, campo `enviado`).
+export function reportCertificateIssued(courseId: CourseId, folio: string) {
+  if (!FLAG || typeof window === "undefined") return;
+  void fetch("/api/agora/impacto", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ tipo: "certificado", curso: courseId, folio }),
+    keepalive: true,
+  }).catch(() => undefined);
+}

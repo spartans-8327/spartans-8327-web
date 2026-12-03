@@ -505,7 +505,7 @@
       "firmaSpartans": "Spartans #8327",
       "primeraTechChallenge": "First Tech Challenge",
       "nombreLabel": "Escribe tu nombre para tu certificado",
-      "nombreAyuda": "Tu nombre no se manda a ningún servidor — se usa solo aquí, en tu navegador, para armar el PDF.",
+      "nombreAyuda": "Tu nombre no se manda a ningún servidor. Solo contamos, sin nombre, que se emitió un certificado.",
       "nombreVacio": "Escribe tu nombre antes de descargar el certificado.",
       "nombreFijoAviso": "Este certificado ya está a nombre de «{nombre}».",
       "confirmarTitulo": "Revisa tu nombre",

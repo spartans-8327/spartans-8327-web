@@ -8,7 +8,8 @@ import { useAgoraProgress } from "@/lib/agora/progress-context";
 import { COURSE_IDS, COURSES, getCourseMaxStars, getCourseMinutes, type CourseId } from "@/lib/agora/catalog";
 import { useScaleToFit } from "@/lib/agora/use-scale-to-fit";
 import { downloadCertificatePdf } from "@/lib/agora/certificate-pdf";
-import { getCertificateLock, lockCertificateName, type CertificateLock } from "@/lib/agora/certificates-storage";
+import { getCertificateLock, lockCertificateName, markCertificateSent, type CertificateLock } from "@/lib/agora/certificates-storage";
+import { reportCertificateIssued } from "@/lib/agora/impact";
 import CertificateArt, { CERT_DESIGN_WIDTH, CERT_DESIGN_HEIGHT } from "@/components/agora/certificado/CertificateArt";
 import BackToSiteLink from "@/components/agora/BackToSiteLink";
 import AgoraNavBar from "@/components/agora/AgoraNavBar";
@@ -95,6 +96,11 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
     setLock(newLock);
     setConfirming(false);
     await runDownload();
+    if (!newLock.enviado) {
+      reportCertificateIssued(courseId, folio);
+      markCertificateSent(courseId);
+      setLock((prev) => (prev && prev.folio === newLock.folio ? { ...prev, enviado: true } : prev));
+    }
   }
 
   if (!complete) {
