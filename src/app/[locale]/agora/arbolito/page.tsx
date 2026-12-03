@@ -1,5 +1,5 @@
-import ComingSoonCourse from "@/components/agora/ComingSoonCourse";
+import ArbolitoCourse from "@/components/agora/arbolito/ArbolitoCourse";
 
 export default function ArbolitoPage() {
-  return <ComingSoonCourse title="El arbolito que aprendió a ver" />;
+  return <ArbolitoCourse />;
 }

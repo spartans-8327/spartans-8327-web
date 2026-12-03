@@ -16,6 +16,8 @@ export type VictoryScreenProps = {
   newBadgeLabel?: string;
   /** Si no hay siguiente nivel (este era el último del curso), omitir — el botón no se muestra. */
   onNextLevel?: () => void;
+  /** Texto del botón de arriba si no es "Siguiente nivel" (p. ej. "Ver mi certificado" en el último nivel). */
+  nextLabel?: string;
   onRetry: () => void;
 };
 
@@ -38,6 +40,7 @@ export default function VictoryScreen({
   hintsUsed,
   newBadgeLabel,
   onNextLevel,
+  nextLabel,
   onRetry,
 }: VictoryScreenProps) {
   const t = useTranslations("agora.victoria");
@@ -119,7 +122,7 @@ export default function VictoryScreen({
         <div className="agora-victoria__botones">
           {onNextLevel && (
             <button type="button" className="agora-victoria__boton agora-victoria__boton--principal" onClick={onNextLevel}>
-              {t("siguienteNivel")}
+              {nextLabel ?? t("siguienteNivel")}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 4l12 8-12 8z" fill="currentColor" />
               </svg>
