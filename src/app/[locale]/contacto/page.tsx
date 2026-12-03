@@ -87,6 +87,7 @@ export default function ContactPage() {
                 name="name"
                 type="text"
                 autoComplete="name"
+                maxLength={100}
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -102,6 +103,7 @@ export default function ContactPage() {
                 inputMode="email"
                 autoComplete="email"
                 spellCheck={false}
+                maxLength={254}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -115,6 +117,7 @@ export default function ContactPage() {
                 name="message"
                 rows={5}
                 autoComplete="off"
+                maxLength={5000}
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
