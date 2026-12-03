@@ -69,7 +69,7 @@ export default function SimulatorPanel({ state, controles, manual, onButton, onL
         <g data-servo={state.servo}>
           <rect x="188" y="136" width="80" height="40" rx="6" fill="#335" stroke="#0e1f1b" strokeWidth="3" />
           <g transform={`translate(228 146) rotate(${angle})`}>
-            <rect x="-4" y="-46" width="8" height="46" rx="4" fill="#ffd23f" stroke="#0e1f1b" strokeWidth="2" />
+            <rect x="-4" y="-38" width="8" height="38" rx="4" fill="#ffd23f" stroke="#0e1f1b" strokeWidth="2" />
           </g>
           <circle cx="228" cy="146" r="6" fill="#ddd" stroke="#0e1f1b" strokeWidth="2" />
           <text x="228" y="192" textAnchor="middle" fontSize="14" fontWeight="800" fill="#cfe9dd">servo</text>
