@@ -91,7 +91,7 @@
    quedaba visible encima del área de trabajo. */
 .tl .injectionDiv svg[display="none"], .tl .injectionDiv g[display="none"] { display: none; }
 .tl-editor { position: relative; border: 3px solid var(--tl-oscuro); border-radius: 12px; overflow: hidden; background: #fff; height: clamp(380px, calc(100dvh - 190px), 1000px); }
-.tl-editor__limpiar { position: absolute; left: 8px; bottom: 8px; z-index: 5; min-height: 36px; padding: 0 12px; border: 3px solid var(--tl-oscuro); border-radius: 10px; background: var(--tl-papel); color: var(--tl-oscuro); font-weight: 900; cursor: pointer; }
+.tl-editor__limpiar { position: absolute; left: 8px; bottom: 8px; z-index: 100; opacity: 1; min-height: 36px; padding: 0 12px; border: 3px solid var(--tl-oscuro); border-radius: 10px; background: var(--tl-papel); color: var(--tl-oscuro); font-weight: 900; cursor: pointer; }
 .tl-editor__host { position: absolute; inset: 0; }
 .tl-editor__cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-weight: 900; }
 .tl-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
