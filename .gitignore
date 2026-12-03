@@ -43,3 +43,6 @@ next-env.d.ts
 # Configuración de Claude Code (skills instaladas, no es parte del sitio)
 /.claude/
 skills-lock.json
+
+.vercel
+.env*
