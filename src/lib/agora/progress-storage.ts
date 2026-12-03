@@ -21,7 +21,22 @@ export type CourseProgress = {
   /** Índice (0-based) del nivel más lejano ya desbloqueado en este curso. */
   unlockedIndex: number;
   levels: Record<string, LevelResult>;
+  /**
+   * Folio del certificado (formato AG-TAL-000000 / AG-EXP-000000 /
+   * AG-ARB-000000). Se genera UNA sola vez, justo cuando el curso se
+   * completa por primera vez (ver recordLevelResult), y se queda guardado
+   * para siempre — por eso el certificado siempre muestra el mismo folio.
+   * Ausente mientras el curso no se ha completado.
+   */
+  folio?: string;
 };
+
+const FOLIO_PREFIX: Record<CourseId, string> = { talos: "AG-TAL", caso: "AG-EXP", arbolito: "AG-ARB" };
+
+function generateFolio(courseId: CourseId): string {
+  const numero = Math.floor(100000 + Math.random() * 900000);
+  return `${FOLIO_PREFIX[courseId]}-${numero}`;
+}
 
 export type AgoraBadges = {
   talos: boolean;
@@ -143,12 +158,14 @@ export function getTotalXp(progress: AgoraProgress): number {
   return COURSE_IDS.reduce((sum, id) => sum + getCourseXp(progress, id), 0);
 }
 
+/** Estrellas ganadas en UN curso. */
+export function getCourseStars(progress: AgoraProgress, courseId: CourseId): number {
+  return Object.values(progress.courses[courseId].levels).reduce((sum, l) => sum + l.stars, 0);
+}
+
 /** Estrellas totales ganadas, sumando los 3 cursos. */
 export function getTotalStars(progress: AgoraProgress): number {
-  return COURSE_IDS.reduce((sum, id) => {
-    const levels = Object.values(progress.courses[id].levels);
-    return sum + levels.reduce((s, l) => s + l.stars, 0);
-  }, 0);
+  return COURSE_IDS.reduce((sum, id) => sum + getCourseStars(progress, id), 0);
 }
 
 /**
@@ -210,16 +227,25 @@ export function recordLevelResult(
     : previous;
 
   const updatedCourse: CourseProgress = {
+    ...course,
     unlockedIndex: Math.max(course.unlockedIndex, Math.min(levelIndex + 1, courseDef.levels.length - 1)),
     levels: { ...course.levels, [levelId]: updatedLevel },
   };
+
+  const badgeDone = isCourseComplete({ ...progress, courses: { ...progress.courses, [courseId]: updatedCourse } }, courseId);
+  // El folio se genera UNA sola vez, justo en el momento exacto en que el
+  // curso pasa de "no completo" a "completo" — así el certificado siempre
+  // muestra el mismo folio, sin importar cuántas veces se repitan niveles
+  // después.
+  if (badgeDone && !updatedCourse.folio) {
+    updatedCourse.folio = generateFolio(courseId);
+  }
 
   const updatedProgress: AgoraProgress = {
     ...progress,
     courses: { ...progress.courses, [courseId]: updatedCourse },
   };
 
-  const badgeDone = isCourseComplete(updatedProgress, courseId);
   const badges: AgoraBadges = { ...updatedProgress.badges, [courseId]: badgeDone };
   badges.leyenda = badges.talos && badges.caso && badges.arbolito;
 

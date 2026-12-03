@@ -316,6 +316,10 @@
       "talos": {
         "nombre": "El despertar de Talos",
         "subtitulo": "Arduino con bloques · 10+ · 75 min",
+        "certificado": {
+          "logro": "Por despertar a Talos",
+          "tema": "Arduino con programación en bloques"
+        },
         "niveles": {
           "prologo": "Prólogo",
           "ojo": "El ojo",
@@ -331,6 +335,10 @@
       "caso": {
         "nombre": "Expediente 8327",
         "subtitulo": "SQL detective · 14+ · 70 min",
+        "certificado": {
+          "logro": "Por resolver el caso del robot desaparecido",
+          "tema": "SQL para detectives de datos"
+        },
         "niveles": {
           "caso0": "Caso 0",
           "reporte": "El reporte",
@@ -345,6 +353,10 @@
       "arbolito": {
         "nombre": "El arbolito que aprendió a ver",
         "subtitulo": "Visión artificial · 11+ · 70 min",
+        "certificado": {
+          "logro": "Por enseñar al arbolito a ver",
+          "tema": "visión artificial con su propio modelo de IA"
+        },
         "niveles": {
           "prologo": "Prólogo",
           "primeras-clases": "Primeras clases",
@@ -362,6 +374,35 @@
       "titulo": "Mi progreso",
       "xpGlobalAviso": "La XP total se suma entre los 3 cursos, pero no desbloquea nada.",
       "nivelBloqueado": "Nivel bloqueado"
+    },
+    "certificado": {
+      "indiceTitulo": "Certificados",
+      "indiceAyuda": "Termina un curso para desbloquear su certificado — los 3 son independientes.",
+      "obtenerCertificado": "Obtener certificado",
+      "cursoPendiente": "Termina el curso para obtener tu certificado",
+      "agoraSpartans": "Ágora Spartans",
+      "cursosGratuitos": "Cursos STEM gratuitos",
+      "tituloCertificado": "Certificado de misión cumplida",
+      "seOtorgaA": "Se otorga a",
+      "nombrePlaceholder": "Nombre del participante",
+      "logroTexto": "{logro}, al completar el curso «{nombre}»: {tema} ({min} minutos).",
+      "estrellasChip": "{estrellas} estrellas",
+      "rangoChip": "Rango: {rango}",
+      "insigniaChip": "Insignia: {insignia}",
+      "fechaFolio": "Fecha de emisión · Folio {folio}",
+      "coordinacion": "Coordinación Ágora Spartans",
+      "firmaSpartans": "Spartans #8327",
+      "primeraTechChallenge": "First Tech Challenge",
+      "nombreLabel": "Escribe tu nombre para tu certificado",
+      "nombreAyuda": "Tu nombre no se manda a ningún servidor — se usa solo aquí, en tu navegador, para armar el PDF.",
+      "nombreVacio": "Escribe tu nombre antes de descargar el certificado.",
+      "descargarBoton": "Descargar PDF",
+      "descargando": "Generando PDF…",
+      "volver": "← Ver otros certificados",
+      "cbtisAlt": "Escudo del CBTIS 203",
+      "dgetiAlt": "Logo de la DGETI",
+      "cascoAlt": "Casco de Spartans 8327",
+      "escudoAlt": "Escudo oficial de Spartans 8327"
     }
   }
 }

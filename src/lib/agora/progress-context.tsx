@@ -15,10 +15,12 @@ import {
   clearProgress,
   createDefaultProgress,
   getCourseCompletedCount,
+  getCourseStars,
   getCourseXp,
   getGlobalLevel,
   getTotalStars,
   getTotalXp,
+  isCourseComplete as computeIsCourseComplete,
   isLevelUnlocked as computeIsLevelUnlocked,
   loadProgress,
   recordLevelResult as applyLevelResult,
@@ -33,8 +35,10 @@ type AgoraProgressContextValue = {
   totalStars: number;
   globalLevel: number;
   getCourseXp: (courseId: CourseId) => number;
+  getCourseStars: (courseId: CourseId) => number;
   getCourseRank: (courseId: CourseId) => Rank;
   getCourseCompletedCount: (courseId: CourseId) => number;
+  isCourseComplete: (courseId: CourseId) => boolean;
   isLevelUnlocked: (courseId: CourseId, levelIndex: number) => boolean;
   recordLevelResult: (
     courseId: CourseId,
@@ -90,6 +94,11 @@ export function AgoraProgressProvider({ children }: { children: ReactNode }) {
     (courseId: CourseId) => getCourseCompletedCount(progress, courseId),
     [progress]
   );
+  const getCourseStarsFn = useCallback((courseId: CourseId) => getCourseStars(progress, courseId), [progress]);
+  const isCourseCompleteFn = useCallback(
+    (courseId: CourseId) => computeIsCourseComplete(progress, courseId),
+    [progress]
+  );
 
   const totalXp = useMemo(() => getTotalXp(progress), [progress]);
   const totalStars = useMemo(() => getTotalStars(progress), [progress]);
@@ -102,8 +111,10 @@ export function AgoraProgressProvider({ children }: { children: ReactNode }) {
     totalStars,
     globalLevel,
     getCourseXp: getCourseXpFn,
+    getCourseStars: getCourseStarsFn,
     getCourseRank: getCourseRankFn,
     getCourseCompletedCount: getCourseCompletedCountFn,
+    isCourseComplete: isCourseCompleteFn,
     isLevelUnlocked: isLevelUnlockedFn,
     recordLevelResult: recordLevelResultFn,
     resetProgress,

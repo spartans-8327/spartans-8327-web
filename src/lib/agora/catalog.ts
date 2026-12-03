@@ -97,6 +97,16 @@ export function getCourseMaxXp(courseId: CourseId): number {
   return getRequiredLevels(courseId).reduce((sum, l) => sum + l.baseXp, 0);
 }
 
+/** Minutos totales del curso (solo niveles obligatorios) — para el certificado. */
+export function getCourseMinutes(courseId: CourseId): number {
+  return getRequiredLevels(courseId).reduce((sum, l) => sum + l.minutes, 0);
+}
+
+/** Estrellas máximas posibles del curso (niveles obligatorios × 3). */
+export function getCourseMaxStars(courseId: CourseId): number {
+  return getRequiredLevels(courseId).length * 3;
+}
+
 export type Rank = "aprendiz" | "agente" | "leyenda";
 
 /** Rango dentro de UN curso, según el % de su propia XP máxima alcanzado. */

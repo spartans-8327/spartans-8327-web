@@ -818,6 +818,96 @@
 }
 
 /* =====================================================================
+   CERTIFICADO
+   ===================================================================== */
+.agora-certificado {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #fff;
+  background-color: var(--ag-azul);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 56px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 56px);
+}
+.agora-certificado__centro {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) clamp(32px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vw, 28px);
+}
+
+/* El certificado en sí (CertificateArt) es de ancho fijo (ver
+   CERT_DESIGN_WIDTH); este contenedor solo mide el ancho disponible para
+   calcular la escala (useScaleToFit) y reserva la altura ya escalada, para
+   que no haya un salto de layout mientras se calcula. */
+.agora-certificado__escala {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.agora-certificado__controles {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.agora-certificado__campo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.agora-certificado__campo span {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.agora-certificado__campo input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 3px solid var(--ag-contorno);
+  font-family: var(--ag-f-cuerpo);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.agora-certificado__ayuda {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+.agora-certificado__error {
+  margin: 0;
+  color: var(--ag-arbolito-dorado);
+  font-weight: 800;
+}
+.agora-certificado__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.agora-certificado__pendiente-aviso {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ag-arbolito-dorado);
+}
+
+/* =====================================================================
    BARRA DE NAVEGACIÓN DE ÁGORA (pantallas "hub": Cursos, Progreso, Ajustes, Certificados)
    ===================================================================== */
 .agora-navbar {
