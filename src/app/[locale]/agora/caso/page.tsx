@@ -1,5 +1,5 @@
-import ComingSoonCourse from "@/components/agora/ComingSoonCourse";
+import CasoCourse from "@/components/agora/caso/CasoCourse";
 
 export default function CasoPage() {
-  return <ComingSoonCourse title="Expediente 8327" />;
+  return <CasoCourse />;
 }

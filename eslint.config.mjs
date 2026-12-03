@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // sql.js de terceros (copiado por scripts/agora/generar-caso.mjs)
+    "public/agora/caso/**",
   ]),
 ]);
 

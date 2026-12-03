@@ -9,7 +9,7 @@
 |---|---|
 | 2 · El arbolito que aprendió a ver | ✅ Terminada (`available: true`) — falta que tú pruebes la cámara real y MobileNet real (ver «Cómo probar») |
 | 3 · El despertar de Talos | ✅ Terminada (`available: true`) — falta que pruebes el sonido (buzzer) y el código C++ en un Arduino real |
-| 4 · Expediente 8327 | ⏳ pendiente |
+| 4 · Expediente 8327 | ✅ Terminada (`available: true`) — falta tu revisión de textos y dificultad |
 | 5 · Contador de impacto (apagado) | ⏳ pendiente |
 | Repaso final | ⏳ pendiente |
 
@@ -62,3 +62,23 @@ Portada, mapa, prólogo (placa Arduino interactiva + cerrar el circuito 5V→res
 - **Buzzer (sonido)**: no pude oír el audio en mi entorno. En el nivel 5 (La voz) arma «repetir 2 veces» con tres «sonar nota» (262, 330, 392) y pulsa PROBAR: debe sonar un tono cuadrado suave.
 - **Arduino real**: el código del botón «</> C++» y el del cierre están pensados para Arduino UNO con el cableado del kit (ver cierre). No lo cargué en una placa real; pégalo en Tinkercad Circuits para comprobarlo.
 - Móvil: arrastrar bloques con el dedo se probó solo con emulación de pantalla (no con un teléfono real).
+
+
+## Fase 4 · Expediente 8327
+
+### Qué se hizo
+Portada, tablero de pistas (sospechosos + notas + lista de pistas), terminal SQL, Caso 0 y pistas 1–5, acusación, bonus (consultas anidadas) y certificado. Recorrido completo verificado con navegador automatizado: se resolvió cada paso con la consulta correcta, se comprobó que una consulta incorrecta se marca mal, la acusación equivocada falla y la correcta termina el curso, y se obtiene el certificado.
+
+### Decisiones que tomé por mi cuenta
+1. **No hay Python/Faker en el entorno**: la base ficticia (128 personas, 769 accesos, 42 testimonios, 108 compras, 12 equipos, 14 registros de cámaras) la genera un script de Node con listas de nombres propias y semilla fija: `node scripts/agora/generar-caso.mjs` → `public/agora/caso/evento.db`. Todos los nombres y equipos son inventados.
+2. **sql.js** (SQLite en el navegador): el script y la `.wasm` se copian a `public/agora/caso/` y se cargan SOLO dentro del curso. La app solo permite consultas de lectura (una sentencia que empiece con SELECT/WITH).
+3. **La historia (solución)**: el robot desapareció a las 22:47 del pit 3; la cámara estuvo apagada 22:40–23:02; el único dentro en ese lapso fue **Leo Duarte** (entró 22:41, salió 22:49) → culpable. En el **bonus**, **Iván Robles** compró el carrito plegable y espió el pit 3 → quien lo planeó. Sofía, Karla y Dante tienen coartada por hora de salida.
+4. **Validador**: cada paso compara el resultado (columnas, filas y valores; el orden solo cuando hay ORDER BY) contra la consulta de referencia, y exige las palabras clave del tema (p. ej. BETWEEN, JOIN) para que no se pueda «copiar la respuesta» con un SELECT literal. Mensajes de error de SQL traducidos al español.
+5. **Verificación**: `node scripts/agora/verificar-caso.mjs` comprueba que las referencias dan el resultado esperado, que las consultas incorrectas típicas NO pasan, que una respuesta literal no pasa y que la historia (culpable, cerebro) sale de los datos. Corre limpio.
+6. Todo el contenido (misiones, ayudas, manual) está en `src/lib/agora/caso/niveles.json`; textos de interfaz en `src/lib/agora/content/caso.ts`.
+7. En el diseño `accesos` mostraba nombres; yo usé `persona_id` (para que JOIN tenga sentido). El Agente Bit dice qué id es quién al resolver «Los gafetes».
+8. Estrellas: por pistas (0/1/2+ → 3/2/1★); en la acusación también cuentan los intentos fallidos. El «Agente Bit» y Dante Olvera no tenían arte en `personajes/`: dibujé a Bit (SVG propio, original) y Dante usa una silueta.
+9. `eslint.config.mjs`: se ignora `public/agora/caso/**` (el sql.js de terceros) para que el lint no falle por código ajeno.
+
+### Cómo probar
+Abre `/es/agora/caso` → ABRIR EXPEDIENTE → IR A LA TERMINAL. Atajo: Ctrl+Enter ejecuta. Para ver las respuestas de cada paso: `src/lib/agora/caso/niveles.json` (campo `referencia`). Acusación: escribe «Leo Duarte».

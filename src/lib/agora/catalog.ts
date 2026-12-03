@@ -55,7 +55,7 @@ export const COURSES: Record<CourseId, CourseDef> = {
   caso: {
     id: "caso",
     badgeId: "detective-de-datos",
-    available: false,
+    available: true,
     levels: [
       { id: "caso0", minutes: 8, baseXp: 32 },
       { id: "reporte", minutes: 8, baseXp: 32 },
