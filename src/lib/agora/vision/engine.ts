@@ -41,7 +41,6 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 // FORMA de lo que se ve — qué se separa del fondo, dónde está su centro, su
 // silueta centrada y escalada y qué tan "picuda" es. Así sirve aunque el
 // objeto cambie de lugar, de tamaño, de color o gire un poco.
-const COLOR_WEIGHT = 4.0;
 
 export function tinyEmbedding(src: FrameSource, scratch: HTMLCanvasElement): Float32Array {
   const N = 64;

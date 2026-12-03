@@ -70,7 +70,7 @@ export const COURSES: Record<CourseId, CourseDef> = {
   arbolito: {
     id: "arbolito",
     badgeId: "entrenador-de-ia",
-    available: false,
+    available: true,
     levels: [
       { id: "prologo", minutes: 5, baseXp: 20 },
       { id: "primeras-clases", minutes: 8, baseXp: 32 },
