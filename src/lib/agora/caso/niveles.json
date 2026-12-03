@@ -1,0 +1,83 @@
+{
+  "caso0": {
+    "titulo": "Caso 0 · Explora las tablas",
+    "meta": "Lee las 6 tablas del expediente",
+    "bit": "Soy el Agente Bit. Toda la evidencia está en una base de datos: tablas (como hojas de cálculo), con filas (registros) y columnas (datos). Para ver una tabla usa SELECT * FROM nombre_de_la_tabla.",
+    "manual": { "titulo": "SELECT y FROM", "texto": "SELECT elige las columnas y FROM dice de qué tabla. El asterisco * significa «todas las columnas».", "ejemplo": "SELECT * FROM personas;" },
+    "pista": { "titulo": "El expediente tiene 6 tablas", "texto": "personas, equipos, accesos, camaras, testimonios y tienda. Cada tabla guarda un tipo de cosa; cada fila es un registro y cada columna un dato." },
+    "tareas": [
+      { "mision": "Muestra todas las filas de la tabla personas.", "referencia": "SELECT * FROM personas", "requiere": ["SELECT", "FROM\\s+personas"], "inicio": "-- escribe tu consulta aquí\n", "ayudas": ["SELECT * significa «todas las columnas»; después va FROM y el nombre de la tabla.", "Escribe: SELECT * FROM personas;"], "incorrectas": ["SELECT * FROM equipos", "SELECT nombre FROM personas"], "filas": 128, "exito": "Ahí están: 128 personas, una por fila." },
+      { "mision": "Ahora muestra todas las filas de la tabla equipos.", "referencia": "SELECT * FROM equipos", "requiere": ["SELECT", "FROM\\s+equipos"], "inicio": "", "ayudas": ["Cambia el nombre de la tabla por equipos.", "SELECT * FROM equipos;"], "incorrectas": ["SELECT * FROM personas"], "filas": 12, "exito": "12 equipos y su número de pit." },
+      { "mision": "Y la tabla camaras.", "referencia": "SELECT * FROM camaras", "requiere": ["SELECT", "FROM\\s+camaras"], "inicio": "", "ayudas": ["La tabla se llama camaras (sin acento).", "SELECT * FROM camaras;"], "incorrectas": ["SELECT * FROM camara"], "filas": 14, "exito": "Cada cámara dice en qué zona está y de qué hora a qué hora tuvo ese estado." }
+    ]
+  },
+  "reporte": {
+    "titulo": "Pista 1 · El reporte",
+    "meta": "Filtra con WHERE",
+    "bit": "Ahora no queremos todo, solo lo importante. WHERE filtra filas y puedes elegir solo algunas columnas.",
+    "manual": { "titulo": "Filtrar con WHERE", "texto": "WHERE deja solo las filas que cumplen una condición. El texto va entre comillas simples.", "ejemplo": "SELECT nombre FROM personas WHERE rol = 'juez';" },
+    "pista": { "titulo": "El reporte del pit 3", "texto": "El robot campeón de los Titanes del Sur desapareció a las 22:47 del pit 3. La cámara del pit 3 estuvo sin señal de 22:40 a 23:02." },
+    "tareas": [
+      { "mision": "¿Qué equipo tiene el pit 3? Muestra solo su nombre y su ciudad.", "referencia": "SELECT nombre, ciudad FROM equipos WHERE pit = 3", "requiere": ["SELECT", "WHERE"], "inicio": "", "ayudas": ["Elige solo las columnas nombre y ciudad, de la tabla equipos.", "Agrega WHERE pit = 3 (sin comillas: es un número)."], "incorrectas": ["SELECT * FROM equipos", "SELECT nombre, ciudad FROM equipos WHERE pit = 5"], "filas": 1, "exito": "Los Titanes del Sur, de Oaxaca: los campeones." },
+      { "mision": "Muestra zona, desde y hasta de las cámaras cuyo estado sea 'sin señal'.", "referencia": "SELECT zona, desde, hasta FROM camaras WHERE estado = 'sin señal'", "requiere": ["SELECT", "WHERE", "sin se"], "inicio": "", "ayudas": ["Las tres columnas se separan con comas.", "WHERE estado = 'sin señal' (con comillas simples y la ñ)."], "incorrectas": ["SELECT zona, desde, hasta FROM camaras", "SELECT zona, desde, hasta FROM camaras WHERE estado = 'activa'"], "filas": 2, "exito": "Dos apagones de cámara: uno en el comedor y otro en el pit 3, justo la noche del robo." }
+    ]
+  },
+  "testigos": {
+    "titulo": "Pista 2 · Los testigos",
+    "meta": "LIKE, ORDER BY y LIMIT",
+    "bit": "Los testigos no siempre escriben igual y algunos dejaron datos incompletos. LIKE busca pedazos de texto; ORDER BY ordena; LIMIT corta la lista.",
+    "manual": { "titulo": "LIKE, ORDER BY, LIMIT", "texto": "LIKE '%palabra%' busca textos que contengan la palabra (el % es «cualquier cosa»). ORDER BY ordena (DESC = de mayor a menor). LIMIT n muestra solo n filas.", "ejemplo": "SELECT * FROM personas WHERE nombre LIKE 'A%' ORDER BY nombre LIMIT 5;" },
+    "pista": { "titulo": "Un gafete azul", "texto": "Mónica Reyes vio a alguien con gafete azul salir corriendo del pit 3 a las 22:49. El gafete azul es el de los voluntarios." },
+    "tareas": [
+      { "mision": "Busca los testimonios cuyo texto mencione la palabra «gafete». Muestra todas las columnas.", "referencia": "SELECT * FROM testimonios WHERE texto LIKE '%gafete%'", "requiere": ["LIKE"], "inicio": "", "ayudas": ["Usa WHERE texto LIKE ...", "LIKE '%gafete%' (los % a cada lado)."], "incorrectas": ["SELECT * FROM testimonios", "SELECT * FROM testimonios WHERE texto LIKE 'gafete'"], "filas": 4, "exito": "4 testimonios hablan de gafetes. Algunos no son importantes… ¡hay que afinar!" },
+      { "mision": "De los testimonios que mencionan «azul», muestra testigo, texto y hora, del más antiguo al más reciente.", "referencia": "SELECT testigo, texto, hora FROM testimonios WHERE texto LIKE '%azul%' ORDER BY hora", "ordenado": true, "requiere": ["LIKE", "ORDER BY"], "inicio": "", "ayudas": ["Filtra con LIKE '%azul%' y al final agrega ORDER BY.", "ORDER BY hora ordena de menor a mayor."], "incorrectas": ["SELECT testigo, texto, hora FROM testimonios WHERE texto LIKE '%azul%' ORDER BY hora DESC", "SELECT testigo, texto, hora FROM testimonios WHERE texto LIKE '%azul%'"], "filas": 4, "exito": "Tres menciones de «azul» sin importancia… y un testimonio a las 22:49 que sí importa." },
+      { "mision": "Muestra testigo y hora de los 3 testimonios más recientes.", "referencia": "SELECT testigo, hora FROM testimonios ORDER BY hora DESC LIMIT 3", "ordenado": true, "requiere": ["ORDER BY", "LIMIT"], "inicio": "", "ayudas": ["Para los más recientes, ordena de mayor a menor con DESC.", "ORDER BY hora DESC LIMIT 3"], "incorrectas": ["SELECT testigo, hora FROM testimonios ORDER BY hora LIMIT 3", "SELECT testigo, hora FROM testimonios ORDER BY hora DESC"], "filas": 3, "exito": "Los últimos testimonios son de después del robo: el pit ya estaba cerrado con cinta." }
+    ]
+  },
+  "gafetes": {
+    "titulo": "Pista 3 · Los gafetes",
+    "meta": "AND, OR y BETWEEN",
+    "bit": "Cada vez que alguien pasa su gafete por un lector queda un registro en accesos. Los números de persona_id son ids de la tabla personas. ¿Quién estuvo en el pit 3 esa hora?",
+    "manual": { "titulo": "Filtrar con AND, OR y BETWEEN", "texto": "AND: se cumplen las dos condiciones. OR: basta con una (usa paréntesis para agrupar). BETWEEN busca valores dentro de un rango.", "ejemplo": "WHERE zona = 'taller' AND hora BETWEEN '20:00' AND '21:00'" },
+    "pista": { "titulo": "Cuatro personas entraron al pit 3", "texto": "Entre 22:00 y 23:00 escanearon en el pit 3: Dante Olvera (staff), Sofía Mena (jueza), Karla Ibarra (capitana) y Leo Duarte (voluntario, gafete azul). ¡Nuevo sospechoso: Dante Olvera!" },
+    "tareas": [
+      { "mision": "¿Quién escaneó su gafete en el pit 3 entre las 22:00 y las 23:00? Muestra persona_id, hora y tipo.", "referencia": "SELECT persona_id, hora, tipo FROM accesos WHERE zona = 'pit 3' AND hora BETWEEN '22:00' AND '23:00'", "requiere": ["AND", "BETWEEN"], "inicio": "", "ayudas": ["La tabla es accesos. Necesitas dos condiciones: la zona y la hora.", "WHERE zona = 'pit 3' AND hora BETWEEN '22:00' AND '23:00'"], "incorrectas": ["SELECT persona_id, hora, tipo FROM accesos WHERE zona = 'pit 3'", "SELECT persona_id, hora, tipo FROM accesos WHERE hora BETWEEN '22:00' AND '23:00'"], "filas": 8, "exito": "8 escaneos. Los ids son 2 = Sofía Mena, 3 = Leo Duarte, 4 = Karla Ibarra y 5 = Dante Olvera." },
+      { "mision": "Ahora solo las entradas (tipo = 'entrada'): muestra persona_id y hora.", "referencia": "SELECT persona_id, hora FROM accesos WHERE zona = 'pit 3' AND tipo = 'entrada' AND hora BETWEEN '22:00' AND '23:00'", "requiere": ["AND", "BETWEEN", "entrada"], "inicio": "", "ayudas": ["Puedes encadenar varios AND.", "… AND tipo = 'entrada' AND hora BETWEEN …"], "incorrectas": ["SELECT persona_id, hora FROM accesos WHERE zona = 'pit 3' AND hora BETWEEN '22:00' AND '23:00'"], "filas": 4, "exito": "Cuatro personas entraron al pit 3." },
+      { "mision": "Entradas al pit 3 o al pit 4 entre las 22:00 y las 22:50: muestra zona, persona_id y hora.", "referencia": "SELECT zona, persona_id, hora FROM accesos WHERE (zona = 'pit 3' OR zona = 'pit 4') AND tipo = 'entrada' AND hora BETWEEN '22:00' AND '22:50'", "requiere": ["OR", "BETWEEN", "entrada"], "inicio": "", "ayudas": ["Las dos zonas van con OR, entre paréntesis.", "WHERE (zona = 'pit 3' OR zona = 'pit 4') AND tipo = 'entrada' AND hora BETWEEN …"], "incorrectas": ["SELECT zona, persona_id, hora FROM accesos WHERE zona = 'pit 3' AND tipo = 'entrada' AND hora BETWEEN '22:00' AND '22:50'"], "filas": 5, "exito": "Las 4 entradas al pit 3 más una visita de la jueza al pit 4. Nada raro en el pit 4." }
+    ]
+  },
+  "patron": {
+    "titulo": "Pista 4 · El patrón",
+    "meta": "COUNT, GROUP BY y HAVING",
+    "bit": "Alguien pasó su gafete de más. Para descubrirlo hay que contar: COUNT cuenta filas, GROUP BY junta las filas por persona y HAVING filtra los grupos.",
+    "manual": { "titulo": "Contar y agrupar", "texto": "COUNT(*) cuenta filas. GROUP BY agrupa. HAVING filtra grupos (WHERE filtra filas antes de agrupar).", "ejemplo": "SELECT zona, COUNT(*) FROM accesos GROUP BY zona HAVING COUNT(*) > 50;" },
+    "pista": { "titulo": "Un gafete que sonó de más", "texto": "La persona con id 3 (Leo Duarte) escaneó su gafete 5 veces en el pit 3, más que nadie. Karla Ibarra lo hizo 3 veces y todos los demás, 2 o menos." },
+    "tareas": [
+      { "mision": "Cuenta cuántos escaneos hay en total en el pit 3.", "referencia": "SELECT COUNT(*) FROM accesos WHERE zona = 'pit 3'", "requiere": ["COUNT"], "inicio": "", "ayudas": ["COUNT(*) cuenta las filas que cumplen el WHERE.", "SELECT COUNT(*) FROM accesos WHERE zona = 'pit 3'"], "incorrectas": ["SELECT COUNT(*) FROM accesos", "SELECT * FROM accesos WHERE zona = 'pit 3'"], "filas": 1, "exito": "Un número solito: el total de escaneos en el pit 3." },
+      { "mision": "Cuenta los escaneos de cada persona en el pit 3: muestra persona_id y el total.", "referencia": "SELECT persona_id, COUNT(*) FROM accesos WHERE zona = 'pit 3' GROUP BY persona_id", "requiere": ["COUNT", "GROUP BY"], "inicio": "", "ayudas": ["Agrupa por persona_id.", "SELECT persona_id, COUNT(*) FROM accesos WHERE zona = 'pit 3' GROUP BY persona_id"], "incorrectas": ["SELECT persona_id, COUNT(*) FROM accesos GROUP BY persona_id"], "filas": 12, "exito": "Cada persona con su cuenta. Hay algunos números más altos que otros…" },
+      { "mision": "Muestra solo a quienes escanearon más de 3 veces en el pit 3 (persona_id y total).", "referencia": "SELECT persona_id, COUNT(*) FROM accesos WHERE zona = 'pit 3' GROUP BY persona_id HAVING COUNT(*) > 3", "requiere": ["GROUP BY", "HAVING"], "inicio": "", "ayudas": ["HAVING se escribe después de GROUP BY.", "HAVING COUNT(*) > 3"], "incorrectas": ["SELECT persona_id, COUNT(*) FROM accesos WHERE zona = 'pit 3' GROUP BY persona_id HAVING COUNT(*) > 2"], "filas": 1, "exito": "Solo una persona: el id 3, Leo Duarte, con 5 escaneos." }
+    ]
+  },
+  "cruzar-pistas": {
+    "titulo": "Pista 5 · Cruzar pistas",
+    "meta": "JOIN: une tablas",
+    "bit": "Los datos están repartidos en tablas distintas. JOIN las une con una columna en común: accesos.persona_id es igual a personas.id. Puedes unir más de dos tablas.",
+    "manual": { "titulo": "Unir con JOIN", "texto": "JOIN … ON une filas de dos tablas cuando una columna coincide. Escribe tabla.columna para no confundir columnas.", "ejemplo": "SELECT personas.nombre, accesos.hora FROM accesos JOIN personas ON accesos.persona_id = personas.id;" },
+    "pista": { "titulo": "El culpable", "texto": "Mientras la cámara del pit 3 estaba sin señal (22:40 a 23:02) solo Leo Duarte estuvo dentro: entró a las 22:41 y salió a las 22:49. El robot desapareció a las 22:47." },
+    "tareas": [
+      { "mision": "Une accesos con personas: nombre y hora de quienes entraron al pit 3 entre las 22:00 y las 23:00 (solo entradas).", "referencia": "SELECT personas.nombre, accesos.hora FROM accesos JOIN personas ON accesos.persona_id = personas.id WHERE accesos.zona = 'pit 3' AND accesos.tipo = 'entrada' AND accesos.hora BETWEEN '22:00' AND '23:00'", "requiere": ["JOIN", "personas", "ON"], "inicio": "SELECT personas.nombre, accesos.hora\nFROM accesos\nJOIN personas ON accesos.persona_id = personas.id\n", "ayudas": ["Ya está armado el JOIN. Falta el WHERE con la zona, el tipo y la hora.", "WHERE accesos.zona = 'pit 3' AND accesos.tipo = 'entrada' AND accesos.hora BETWEEN '22:00' AND '23:00'"], "incorrectas": ["SELECT personas.nombre, accesos.hora FROM accesos JOIN personas ON accesos.persona_id = personas.id"], "filas": 4, "exito": "Ahora con nombres: Dante, Sofía, Karla y Leo." },
+      { "mision": "Une también camaras: nombre y hora de quien escaneó en el pit 3 MIENTRAS la cámara estaba 'sin señal'.", "referencia": "SELECT personas.nombre, accesos.hora FROM accesos JOIN personas ON accesos.persona_id = personas.id JOIN camaras ON camaras.zona = accesos.zona WHERE camaras.estado = 'sin señal' AND accesos.zona = 'pit 3' AND accesos.hora BETWEEN camaras.desde AND camaras.hasta", "requiere": ["JOIN\\s+personas", "JOIN\\s+camaras", "BETWEEN"], "inicio": "", "ayudas": ["Une camaras con accesos usando la zona: ON camaras.zona = accesos.zona.", "Filtra camaras.estado = 'sin señal' y accesos.hora BETWEEN camaras.desde AND camaras.hasta."], "incorrectas": ["SELECT personas.nombre, accesos.hora FROM accesos JOIN personas ON accesos.persona_id = personas.id WHERE accesos.zona = 'pit 3' AND accesos.hora BETWEEN '22:00' AND '23:00'"], "filas": 2, "exito": "Solo una persona aparece: ¡Leo Duarte, a las 22:41 (entrada) y 22:49 (salida)!" }
+    ]
+  },
+  "bonus": {
+    "titulo": "Bonus · ¿Quién lo planeó?",
+    "meta": "Consultas anidadas",
+    "bit": "Leo se llevó el robot, pero necesitaba un carrito para sacarlo. Una consulta anidada es una consulta dentro de otra: la de adentro entrega ids y la de afuera busca esas personas.",
+    "manual": { "titulo": "Consultas anidadas", "texto": "WHERE id IN (SELECT …) usa el resultado de una consulta como lista para otra.", "ejemplo": "SELECT nombre FROM personas WHERE id IN (SELECT persona_id FROM accesos WHERE zona = 'bodega');" },
+    "pista": { "titulo": "El cerebro del plan", "texto": "Iván Robles compró el carrito plegable y estuvo espiando el pit 3 a las 21:15. Él planeó el robo; Leo solo lo ejecutó." },
+    "tareas": [
+      { "mision": "Con una consulta anidada, muestra el nombre de las personas que compraron un 'carrito plegable' en la tienda.", "referencia": "SELECT nombre FROM personas WHERE id IN (SELECT persona_id FROM tienda WHERE articulo = 'carrito plegable')", "requiere": ["\\bIN\\b", "\\(\\s*SELECT"], "inicio": "", "ayudas": ["La consulta de adentro: SELECT persona_id FROM tienda WHERE articulo = 'carrito plegable'.", "Úsala así: SELECT nombre FROM personas WHERE id IN ( … )"], "incorrectas": ["SELECT persona_id FROM tienda WHERE articulo = 'carrito plegable'"], "filas": 2, "exito": "Dos personas compraron un carrito. ¿Cuál de las dos espió el pit 3?" },
+      { "mision": "De esas personas, ¿quién escaneó alguna vez en el pit 3? Muestra solo el nombre.", "referencia": "SELECT nombre FROM personas WHERE id IN (SELECT persona_id FROM tienda WHERE articulo = 'carrito plegable') AND id IN (SELECT persona_id FROM accesos WHERE zona = 'pit 3')", "requiere": ["\\bIN\\b", "\\(\\s*SELECT", "accesos"], "inicio": "", "ayudas": ["Agrega otra condición con AND id IN (SELECT … FROM accesos …).", "AND id IN (SELECT persona_id FROM accesos WHERE zona = 'pit 3')"], "incorrectas": ["SELECT nombre FROM personas WHERE id IN (SELECT persona_id FROM tienda WHERE articulo = 'carrito plegable')"], "filas": 1, "exito": "¡Iván Robles! Compró el carrito y espió el pit 3. Caso completo." }
+    ]
+  }
+}
