@@ -11,7 +11,7 @@
 | 3 · El despertar de Talos | ✅ Terminada (`available: true`) — falta que pruebes el sonido (buzzer) y el código C++ en un Arduino real |
 | 4 · Expediente 8327 | ✅ Terminada (`available: true`) — falta tu revisión de textos y dificultad |
 | 5 · Contador de impacto (apagado) | ✅ Programado y APAGADO — falta que me des las claves para encenderlo |
-| Repaso final | ⏳ pendiente |
+| Repaso final | ✅ Hecho (ver sección al final) |
 
 ## Fase 2 · El arbolito que aprendió a ver
 
@@ -103,3 +103,11 @@ Abre `/es/agora/caso` → ABRIR EXPEDIENTE → IR A LA TERMINAL. Atajo: Ctrl+Ent
    - `NEXT_PUBLIC_AGORA_IMPACT` = `true` (esta se «hornea» al construir: hace falta un nuevo deploy)
 3. Volver a desplegar. Para ver los números: abrir `/api/agora/impacto` (devuelve `{"enabled":true,"completados":{"talos":N,"caso":N,"arbolito":N}}`).
 No lo mostré en pantalla: queda como decisión tuya (y conviene avisarlo en el aviso de privacidad del sitio al activarlo).
+
+
+## Repaso final
+- Revisé con navegador (escritorio 1280×720 y móvil 390×844) todas las pantallas de Ágora: inicio, cursos, progreso, ajustes, certificados (3), y los 3 cursos, en `/es` y `/en` (inicio y cursos): sin desbordes horizontales, sin errores de página y todos los enlaces internos apuntan a rutas existentes.
+- Recorrido completo con progreso vacío (prólogo → cierre/acusación → certificado) verificado en **Talos** y **Expediente 8327**. En **Arbolito** verifiqué el recorrido hasta el cierre en fases anteriores y el certificado con progreso completo; el código de registro de niveles es el mismo (`LevelFinish`).
+- Sitio original: solo cambiaron, desde el principio de Ágora, la entrada en `Header.tsx`, `site-data.ts`, el layout `[locale]` (fuentes/metadata) y los textos en `es.json`/`en.json`; ninguna página existente se modificó.
+- Arreglos: el botón «Siguiente nivel» ya no se parte en dos líneas; la etiqueta de accesibilidad del cubo gris en Arbolito.
+- Pendiente / dudas: la pantalla de victoria a 1280×720 queda un poco más alta que la ventana (diseño de la Fase 1; hay que hacer scroll); sonido del buzzer, cámara real y Arduino real sin probar en hardware; textos de Talos/Expediente solo en español.

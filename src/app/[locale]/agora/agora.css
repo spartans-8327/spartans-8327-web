@@ -701,6 +701,7 @@
 .agora-victoria__boton--principal {
   background: #fff;
   color: #111;
+  white-space: nowrap;
 }
 .agora-victoria__boton--secundario {
   background: #111;

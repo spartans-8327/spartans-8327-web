@@ -129,7 +129,7 @@ export default function LiveView({ frameRef, trayKinds = ["estrella", "esfera", 
         <p className="ar-bandeja__titulo">{t("bandeja")}</p>
         <div className="ar-bandeja__cartas">
           {tray.map((c, i) => (
-            <CardCanvas key={`${shuffle}-${i}-${c.seed}`} card={c} selected={i === selected} onPick={() => setSelected(i)} label={`${t("carta")} ${SIGNALS[c.kind === "raro" ? "nada" : c.kind].nocam}`} />
+            <CardCanvas key={`${shuffle}-${i}-${c.seed}`} card={c} selected={i === selected} onPick={() => setSelected(i)} label={`${t("carta")} ${c.kind === "raro" ? "cubo gris" : SIGNALS[c.kind].nocam}`} />
           ))}
         </div>
         <button type="button" className="ar-btn ar-btn--chico ar-btn--claro" onClick={reshuffle}>
