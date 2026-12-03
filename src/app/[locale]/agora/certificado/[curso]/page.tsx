@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { notFound } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -8,6 +8,7 @@ import { useAgoraProgress } from "@/lib/agora/progress-context";
 import { COURSE_IDS, COURSES, getCourseMaxStars, getCourseMinutes, type CourseId } from "@/lib/agora/catalog";
 import { useScaleToFit } from "@/lib/agora/use-scale-to-fit";
 import { downloadCertificatePdf } from "@/lib/agora/certificate-pdf";
+import { getCertificateLock, lockCertificateName, type CertificateLock } from "@/lib/agora/certificates-storage";
 import CertificateArt, { CERT_DESIGN_WIDTH, CERT_DESIGN_HEIGHT } from "@/components/agora/certificado/CertificateArt";
 import BackToSiteLink from "@/components/agora/BackToSiteLink";
 import AgoraNavBar from "@/components/agora/AgoraNavBar";
@@ -40,18 +41,26 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
+  const [lock, setLock] = useState<CertificateLock | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [pendingName, setPendingName] = useState("");
 
   const artRef = useRef<HTMLDivElement>(null);
   const { containerRef, scale } = useScaleToFit(CERT_DESIGN_WIDTH);
 
   const complete = isCourseComplete(courseId);
+  const folio = progress.courses[courseId].folio ?? "";
 
-  async function handleDownload() {
-    const trimmed = name.trim();
-    if (!trimmed) {
-      setError(t("nombreVacio"));
-      return;
-    }
+  // El candado solo vale si su folio coincide con el folio ACTUAL del curso:
+  // si alguien reinició su progreso y lo rehizo, el folio cambió y puede
+  // volver a escribir su nombre (ver certificates-storage.ts).
+  useEffect(() => {
+    const stored = getCertificateLock(courseId);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hidratación única desde localStorage
+    setLock(stored && stored.folio === folio ? stored : null);
+  }, [courseId, folio]);
+
+  async function runDownload() {
     if (!artRef.current) return;
     setError(null);
     setDownloading(true);
@@ -65,6 +74,27 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
     } finally {
       setDownloading(false);
     }
+  }
+
+  function handleDownloadClick() {
+    if (lock) {
+      void runDownload();
+      return;
+    }
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError(t("nombreVacio"));
+      return;
+    }
+    setPendingName(trimmed);
+    setConfirming(true);
+  }
+
+  async function handleConfirmDownload() {
+    const newLock = lockCertificateName(courseId, folio, pendingName);
+    setLock(newLock);
+    setConfirming(false);
+    await runDownload();
   }
 
   if (!complete) {
@@ -84,7 +114,6 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
     );
   }
 
-  const folio = progress.courses[courseId].folio ?? "";
   const starsEarned = getCourseStars(courseId);
   const starsMax = getCourseMaxStars(courseId);
   const rank = getCourseRank(courseId);
@@ -94,6 +123,7 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
   const requeridos = COURSES[courseId].levels.filter((l) => l.required !== false);
   const ultimo = requeridos[requeridos.length - 1];
   const fechaIso = progress.courses[courseId].levels[ultimo.id]?.completedAt;
+  const displayName = lock ? lock.nombre : name;
 
   return (
     <div className="agora__pantalla agora-certificado">
@@ -107,7 +137,7 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
             <CertificateArt
               ref={artRef}
               courseId={courseId}
-              name={name.trim()}
+              name={displayName.trim()}
               dateLabel={formatDateEs(fechaIso)}
               folio={folio}
               starsEarned={starsEarned}
@@ -124,9 +154,11 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
             <span>{t("nombreLabel")}</span>
             <input
               type="text"
-              value={name}
+              value={displayName}
               maxLength={NAME_MAX_LENGTH}
+              readOnly={!!lock}
               onChange={(e) => {
+                if (lock) return;
                 setName(e.target.value);
                 setError(null);
               }}
@@ -134,10 +166,28 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
             />
           </label>
           <p className="agora-certificado__ayuda">{t("nombreAyuda")}</p>
+          {lock && <p className="agora-certificado__fijo-aviso">{t("nombreFijoAviso", { nombre: lock.nombre })}</p>}
           {error && <p className="agora-certificado__error">{error}</p>}
 
+          {confirming && !lock && (
+            <div className="agora-certificado__confirmacion" role="alertdialog" aria-labelledby="confirmar-nombre-titulo">
+              <p id="confirmar-nombre-titulo" className="agora-certificado__confirmacion-titulo">
+                {t("confirmarTitulo")}
+              </p>
+              <p>{t("confirmarCuerpo", { nombre: pendingName })}</p>
+              <div className="agora-certificado__confirmacion-botones">
+                <button type="button" className="agora__btn" onClick={() => void handleConfirmDownload()}>
+                  {t("confirmarSi")}
+                </button>
+                <button type="button" className="agora__btn agora__btn--secundario" onClick={() => setConfirming(false)}>
+                  {t("confirmarCorregir")}
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="agora-certificado__botones">
-            <button type="button" className="agora__btn" onClick={handleDownload} disabled={downloading}>
+            <button type="button" className="agora__btn" onClick={handleDownloadClick} disabled={downloading || confirming}>
               {downloading ? t("descargando") : t("descargarBoton")}
             </button>
             <Link href="/agora/certificado" className="agora__btn agora__btn--secundario">

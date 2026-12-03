@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { type CourseId, type Rank, getCourseRank as computeCourseRank } from "./catalog";
+import { clearCertificates } from "./certificates-storage";
 import {
   type AgoraProgress,
   clearProgress,
@@ -78,6 +79,7 @@ export function AgoraProgressProvider({ children }: { children: ReactNode }) {
 
   const resetProgress = useCallback(() => {
     clearProgress();
+    clearCertificates();
     setProgress(createDefaultProgress());
   }, []);
 

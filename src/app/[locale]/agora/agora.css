@@ -935,6 +935,36 @@
   font-weight: 800;
   color: var(--ag-arbolito-dorado);
 }
+.agora-certificado__campo input[readonly] {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+.agora-certificado__fijo-aviso {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ag-arbolito-dorado);
+}
+.agora-certificado__confirmacion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--ag-arbolito-dorado);
+  border-radius: 12px;
+  text-align: left;
+}
+.agora-certificado__confirmacion-titulo {
+  margin: 0;
+  font-weight: 900;
+}
+.agora-certificado__confirmacion-botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
 /* =====================================================================
    BARRA DE NAVEGACIÓN DE ÁGORA (pantallas "hub": Cursos, Progreso, Ajustes, Certificados)
