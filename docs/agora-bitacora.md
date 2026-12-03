@@ -10,7 +10,7 @@
 | 2 · El arbolito que aprendió a ver | ✅ Terminada (`available: true`) — falta que tú pruebes la cámara real y MobileNet real (ver «Cómo probar») |
 | 3 · El despertar de Talos | ✅ Terminada (`available: true`) — falta que pruebes el sonido (buzzer) y el código C++ en un Arduino real |
 | 4 · Expediente 8327 | ✅ Terminada (`available: true`) — falta tu revisión de textos y dificultad |
-| 5 · Contador de impacto (apagado) | ⏳ pendiente |
+| 5 · Contador de impacto (apagado) | ✅ Programado y APAGADO — falta que me des las claves para encenderlo |
 | Repaso final | ⏳ pendiente |
 
 ## Fase 2 · El arbolito que aprendió a ver
@@ -82,3 +82,24 @@ Portada, tablero de pistas (sospechosos + notas + lista de pistas), terminal SQL
 
 ### Cómo probar
 Abre `/es/agora/caso` → ABRIR EXPEDIENTE → IR A LA TERMINAL. Atajo: Ctrl+Enter ejecuta. Para ver las respuestas de cada paso: `src/lib/agora/caso/niveles.json` (campo `referencia`). Acusación: escribe «Leo Duarte».
+
+
+## Fase 5 · Contador de impacto anónimo (APAGADO)
+
+### Qué cuenta exactamente
+**Solo cuántas personas terminan cada curso** (un número por curso: talos, caso, arbolito). Se envía únicamente el id del curso, una vez por navegador y por curso, en el momento en que se gana la insignia del curso. **No** se envía ni guarda nombre, correo, IP, progreso, XP, estrellas, fotos ni nada más. Quien borra su localStorage o usa otro navegador volvería a contarse (es un conteo aproximado, sin cuentas).
+
+### Cómo está hecho
+- `src/lib/agora/impact.ts` (cliente) y `src/app/api/agora/impacto/route.ts` (servidor: `POST` suma 1; `GET` devuelve los 3 números, listo para mostrarlos en el futuro). Se engancha en `LevelFinish.tsx`.
+- **Apagado por defecto**: sin las variables de abajo, el navegador no hace ninguna petición, `POST` responde 204 sin hacer nada y `GET` responde `{"enabled":false}`. Lo probé en ambos estados (apagado, y «encendido» con una URL falsa → 502; curso inválido → 400; otro origen → 403).
+- No puse ninguna clave en el código ni creé cuentas ni servicios.
+
+### Qué necesito de ti para encenderlo
+1. Crear una base **Upstash Redis** (plan gratis) — o «Vercel KV/Upstash» desde Vercel — y copiar su **REST URL** y **REST TOKEN**.
+2. En Vercel → Settings → Environment Variables (Production), agregar:
+   - `AGORA_IMPACT_ENABLED` = `true`
+   - `AGORA_IMPACT_REDIS_URL` = (REST URL)
+   - `AGORA_IMPACT_REDIS_TOKEN` = (REST TOKEN)
+   - `NEXT_PUBLIC_AGORA_IMPACT` = `true` (esta se «hornea» al construir: hace falta un nuevo deploy)
+3. Volver a desplegar. Para ver los números: abrir `/api/agora/impacto` (devuelve `{"enabled":true,"completados":{"talos":N,"caso":N,"arbolito":N}}`).
+No lo mostré en pantalla: queda como decisión tuya (y conviene avisarlo en el aviso de privacidad del sitio al activarlo).

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { COURSES, computeLevelXp, type CourseId } from "@/lib/agora/catalog";
 import { useAgoraProgress } from "@/lib/agora/progress-context";
 import { recordLevelResult as previewResult } from "@/lib/agora/progress-storage";
+import { reportCourseCompleted } from "@/lib/agora/impact";
 import VictoryScreen from "@/components/agora/VictoryScreen";
 
 export type LevelOutcome = { stars: 1 | 2 | 3; hintsUsed: number; elapsedSeconds: number };
@@ -41,6 +42,7 @@ export default function LevelFinish({ courseId, levelId, levelLabel, outcome, on
     if (after.badges[courseId] && !progress.badges[courseId]) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- se calcula una sola vez al guardar el resultado
       setBadgeLabel(tBadges(COURSES[courseId].badgeId));
+      reportCourseCompleted(courseId); // anónimo; apagado salvo que se active (Fase 5)
     }
     recordLevelResult(courseId, levelId, { stars: outcome.stars, hintsUsed: outcome.hintsUsed });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al montar
