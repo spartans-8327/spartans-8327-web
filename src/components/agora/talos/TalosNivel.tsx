@@ -33,6 +33,7 @@ export default function TalosNivel({ levelId, levelNumber, onDone, onExit }: Pro
   const [lastRun, setLastRun] = useState<{ events: SimEvent[]; end: number } | null>(null);
   const [shownHints, setShownHints] = useState(0);
   const [code, setCode] = useState<string | null>(null);
+  const [pct, setPct] = useState(0);
   const [passed, setPassed] = useState<{ stars: 1 | 2 | 3 } | null>(null);
   const simRef = useRef<Simulator | null>(null);
   const finalProgram = useRef<ProgramJson>({});
@@ -52,6 +53,12 @@ export default function TalosNivel({ levelId, levelNumber, onDone, onExit }: Pro
     setBuzzer(s.tone);
   }, []);
 
+  useEffect(() => {
+    if (mode !== "check") return;
+    const id = window.setInterval(() => setPct(Math.min(100, Math.round(((simRef.current?.time ?? 0) / level.durationMs) * 100))), 100);
+    return () => window.clearInterval(id);
+  }, [mode, level.durationMs]);
+
   function stop() {
     simRef.current?.stop();
   }
@@ -66,6 +73,7 @@ export default function TalosNivel({ levelId, levelNumber, onDone, onExit }: Pro
     setResult(null);
     setPassed(null);
     setMode(kind);
+    setPct(0);
     const s = new Simulator();
     simRef.current = s;
     const snapshot = program;
@@ -86,6 +94,14 @@ export default function TalosNivel({ levelId, levelNumber, onDone, onExit }: Pro
       setLastRun({ events: out.events, end: out.endTime });
       if (err.ok) {
         finalProgram.current = snapshot;
+        if (levelId === "jefe") {
+          // El Cierre muestra este código. Va en su propia clave, sin tocar AgoraProgress.
+          try {
+            localStorage.setItem("agora.talos.programaJefe", generateCpp(snapshot));
+          } catch {
+            /* sin almacenamiento */
+          }
+        }
         setPassed({ stars: starsFor(level, snapshot, shownHints) });
       }
     }
@@ -180,9 +196,17 @@ export default function TalosNivel({ levelId, levelNumber, onDone, onExit }: Pro
                 )}
               </>
             ) : (
-              <button type="button" className="tl-btn tl-btn--rojo" onClick={stop}>
-                {TALOS.ui.detener}
-              </button>
+              <>
+                <button type="button" className="tl-btn tl-btn--rojo" onClick={stop}>
+                  {TALOS.ui.detener}
+                </button>
+                {mode === "check" && (
+                  <div className="tl-progreso" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Probando">
+                    <span>Probando… {pct} %</span>
+                    <div className="tl-progreso__barra"><div style={{ width: `${pct}%` }} /></div>
+                  </div>
+                )}
+              </>
             )}
             <label className="tl-vel">
               {TALOS.ui.velocidad}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { TALOS } from "@/lib/agora/content/talos";
 import { useLevelClock } from "@/lib/agora/course/use-level-clock";
 import type { LevelOutcome } from "@/components/agora/course/LevelFinish";
@@ -8,6 +9,14 @@ const C = TALOS.cierre;
 
 export default function Cierre({ onDone, onExit }: { onDone: (o: LevelOutcome) => void; onExit: () => void }) {
   const clock = useLevelClock();
+  // C++ del programa con el que se pasó el Jefe final (guardado aparte del progreso).
+  const [propio] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem("agora.talos.programaJefe");
+    } catch {
+      return null;
+    }
+  });
   return (
     <div className="agora__pantalla tl-nivel tl-prologo">
       <header className="tl-nivel__cabeza">
@@ -28,7 +37,8 @@ export default function Cierre({ onDone, onExit }: { onDone: (o: LevelOutcome) =
       <div className="tl-prologo__cuerpo">
         <section className="tl-panel">
           <p>{C.texto}</p>
-          <pre className="tl-codigo" tabIndex={0}>{C.codigo}</pre>
+          <p className="tl-historia">{propio ? "Este es el código de tu programa del Jefe final, traducido a C++:" : "No encontré tu programa del Jefe final en este navegador; este es un código de ejemplo:"}</p>
+          <pre className="tl-codigo" tabIndex={0}>{propio ?? C.codigo}</pre>
         </section>
         <section className="tl-panel">
           <p>{C.consejo}</p>

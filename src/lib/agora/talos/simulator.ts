@@ -52,6 +52,11 @@ export class Simulator {
   private varValues: Record<string, number> = {};
   private program: ProgramJson = {};
 
+  /** Tiempo virtual transcurrido (ms). */
+  get time() {
+    return this.now();
+  }
+
   private now() {
     return Math.round((performance.now() - this.startReal) * this.speed);
   }

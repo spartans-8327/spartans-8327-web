@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { COURSES } from "@/lib/agora/catalog";
@@ -30,6 +30,10 @@ export default function TalosCourse() {
   const t = useTranslations("agora.arbolito");
   const router = useRouter();
   const [view, setView] = useState<View>({ kind: "portada" });
+  const pantalla = view.kind === "nivel" || view.kind === "fin" ? `${view.kind}-${view.id}-${view.attempt}` : view.kind;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pantalla]);
   const levelNumber = (id: string) => LEVELS.findIndex((l) => l.id === id);
   const goMap = () => setView({ kind: "mapa" });
   const label = (id: string) => (id === "prologo" ? TALOS.ui.prologo : `${NAMES[id]}`);

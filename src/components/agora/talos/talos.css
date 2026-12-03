@@ -131,3 +131,7 @@
 .tl-pieza--puesta { background: #d8f5df; border-color: #2f9e4a; }
 .tl-pieza:disabled { opacity: .55; cursor: not-allowed; }
 .tl-enlaces { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tl-progreso { flex: 1 1 140px; display: flex; flex-direction: column; gap: 3px; font-weight: 900; font-size: .85rem; }
+.tl-progreso__barra { height: 12px; border: 2px solid var(--tl-oscuro); border-radius: 6px; background: #fff; overflow: hidden; }
+.tl-progreso__barra div { height: 100%; background: #1f7a38; transition: width .1s linear; }

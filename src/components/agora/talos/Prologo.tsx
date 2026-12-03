@@ -19,6 +19,20 @@ export default function Prologo({ onDone, onExit }: Props) {
   const [paso, setPaso] = useState(0);
   const [errores, setErrores] = useState(0);
   const [aviso, setAviso] = useState("");
+  // Piezas revueltas: nunca aparecen en el orden correcto.
+  const [piezas] = useState(() => {
+    const orden = P.circuito.orden;
+    const base = [...P.circuito.piezas];
+    let barajadas = base;
+    do {
+      barajadas = [...base];
+      for (let i = barajadas.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [barajadas[i], barajadas[j]] = [barajadas[j], barajadas[i]];
+      }
+    } while (barajadas.every((p, i) => p.id === orden[i]));
+    return barajadas;
+  });
 
   const todas = vistas.size === P.partes.length;
   const cerrado = paso === P.circuito.orden.length;
@@ -113,7 +127,7 @@ export default function Prologo({ onDone, onExit }: Props) {
           <h2 className="tl-sub">{P.circuito.titulo}</h2>
           <p>{P.circuito.texto}</p>
           <div className="tl-piezas" aria-disabled={!todas}>
-            {P.circuito.piezas.map((p) => {
+            {piezas.map((p) => {
               const idx = P.circuito.orden.indexOf(p.id);
               const puesta = idx < paso;
               return (
