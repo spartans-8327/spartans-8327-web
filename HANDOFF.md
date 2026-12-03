@@ -2,8 +2,8 @@
 
 > Una noche, el usuario se fue a dormir y pidió que Ágora —tres cursos STEM gratuitos y gamificados para el sitio de su equipo de robótica— quedara terminada al amanecer. Este documento recoge lo que pasó desde entonces, para que el siguiente Claude retome exactamente donde quedamos.
 
-- **Repositorio:** `spartans-8327/spartans-8327-web` (cloud: `/home/user/spartans-8327-web`)
-- **Rama de trabajo:** `agora` — **HEAD verificado al escribir esto: `fa3533b`** (`git status` limpio, igual a `origin/agora`)
+- **Repositorio:** `spartans-8327/spartans-8327-web` (cloud: `/home/user/spartans-8327-web`; también se trabajó desde una terminal local Windows, `C:\Users\andim_l27m\Desktop\spartans-8327-web`)
+- **Rama de trabajo:** `agora` — actualizado al escribir esto (2026-12-03): ver §4.8. `main` está al día con los arreglos de Talos (fast-forward desde `agora` en `a964e58`); el certificado con nombre fijo + contador de certificados + panel admin (3 commits nuevos sobre `agora`) **todavía no se mergeó a `main`** — queda pendiente que el usuario confirme.
 - **Idioma de trabajo con el usuario:** español
 - **Nota de procedencia:** hechos marcados ✅ se verificaron en el código o con pruebas durante la sesión; ⚠️ son hipótesis o cosas no probadas; ❓ no se pudo recuperar. Una parte del historial más antiguo (Fases 1–2) llegó solo como resumen comprimido, no como transcripción; donde ese resumen es la única fuente, se indica.
 
@@ -44,10 +44,10 @@ Estudiantes de 10+ (Talos), 14+ (Expediente), 11+ (Arbolito); mucha gente entra 
 ## 2. ESTADO ACTUAL
 
 ### Fase exacta
-Todas las fases del encargo nocturno están **terminadas y subidas a `origin/agora`**: Fase 2 (Arbolito), 3 (Talos), 4 (Expediente), 5 (contador, apagado) y el repaso final. Después, el usuario pidió una **ronda de arreglos de Talos** (certificado, victoria, simulador, seguridad, etc.), que **ya se aplicó y se subió** (último commit `fa3533b`). El usuario quiere esos cambios **solo en la vista previa de Vercel**, no en `main`.
+Todas las fases del encargo nocturno están **terminadas**: Fase 2 (Arbolito), 3 (Talos), 4 (Expediente), 5 (contador, apagado), el repaso final y la ronda de arreglos de Talos (§4.7) — y ya están en **`main`** (fast-forward `fcfa55d` → `a964e58`, con autorización explícita del usuario). Ahora (§4.8) se agregó certificado con nombre fijo, contador de certificados emitidos y panel privado `/agora/admin`, en 3 commits sobre `agora`, **pendientes de mergear a `main`** (el usuario decide cuándo).
 
 ### Último avance
-7 commits de arreglos sobre `fcfa55d` (ver §4.7). Verificado localmente con `npm run start` en :3000: build y lint pasan; sin errores de CSP en `/es/agora/talos`, `/es/agora/caso`, `/es/agora/arbolito` (modo sin cámara).
+§4.8: certificado con nombre fijo (localStorage aparte, `agora.certificados`), contador de certificados por folio único, panel `/agora/admin` con autenticación básica. 3 commits sobre `a964e58`. Verificado localmente con `npm run start` sin variables de entorno: build y lint pasan, certificado se descarga y fija el nombre, `/es/agora/admin` da 404, sin errores de CSP.
 
 ### Qué funciona (verificado ✅)
 - Talos: los 7 niveles con solución real (programas de bloques cargados vía `window.__talosLoad` en dev) pasan; soluciones incorrectas fallan; recorrido completo prólogo→cierre→certificado.
@@ -98,14 +98,17 @@ Tras cada `npm run build`, un servidor viejo puede quedar en el puerto: `pkill -
 src/app/[locale]/layout.tsx          ES el root layout (dinámico por [locale]); no hay app/layout.tsx
 src/app/[locale]/agora/              layout (10 Google fonts con next/font SOLO aquí) + agora.css (CSS global de Ágora)
   talos/page.tsx  caso/page.tsx  arbolito/page.tsx  (renderizan TalosCourse/CasoCourse/ArbolitoCourse)
-  cursos/  progreso/  ajustes/  certificado/[curso]/
-src/app/api/agora/impacto/route.ts   contador anónimo (apagado por defecto)
+  cursos/  progreso/  ajustes/  certificado/[curso]/  admin/ (panel privado, protegido en src/proxy.ts)
+src/app/api/agora/impacto/route.ts   contador anónimo (cursos terminados + certificados; apagado por defecto)
 src/app/api/contact/route.ts         formulario de contacto (Resend)
+src/proxy.ts                         next-intl + autenticación básica solo para /agora/admin
 src/lib/agora/
   catalog.ts           COURSES (niveles, minutos, baseXp, available), computeLevelXp, HINT_XP_COST
   progress-storage.ts  AgoraProgress en localStorage, AGORA_PROGRESS_VERSION, `migrations`
   progress-context.tsx useAgoraProgress()
-  impact.ts            reportCourseCompleted (apagado salvo NEXT_PUBLIC_AGORA_IMPACT=true)
+  certificates-storage.ts  candado de nombre del certificado (localStorage aparte, agora.certificados)
+  impact.ts            reportCourseCompleted, reportCertificateIssued (apagados salvo NEXT_PUBLIC_AGORA_IMPACT=true)
+  impacto-server.ts    lógica de servidor del contador (Redis, folios, rate limit) — la comparten route.ts y admin/page.tsx
   certificate-pdf.ts, use-scale-to-fit.ts
   course/use-level-clock.ts   cronómetro + pistas; starsFromHints (0→3★, 1→2★, 2+→1★)
   content/{arbolito,talos,caso}.ts    textos en español
@@ -150,7 +153,7 @@ docs/agora-bitacora.md  docs/agora-kit/
 `next.config.ts` → `headers()` para `/:path*`: CSP (`default-src 'self'`; script-src con `'unsafe-inline' 'wasm-unsafe-eval'`, `'unsafe-eval'` solo en dev; connect-src incluye `tfhub.dev`, `www.kaggle.com`, `storage.googleapis.com`; media/worker-src `'self' blob:`; frame-ancestors `'self'`; `upgrade-insecure-requests` solo si `VERCEL`; `https://vercel.live` solo si `VERCEL_ENV === "preview"`), más X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy (`camera=(self), serial=(self), microphone=(), geolocation=()`).
 
 ### Variables de entorno (solo nombres; sin valores)
-`AGORA_IMPACT_ENABLED`, `AGORA_IMPACT_REDIS_URL`, `AGORA_IMPACT_REDIS_TOKEN`, `NEXT_PUBLIC_AGORA_IMPACT` (contador; ninguna está puesta); `RESEND_API_KEY` (contacto, preexistente); `VERCEL`, `VERCEL_ENV`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` (las pone Vercel).
+`AGORA_IMPACT_ENABLED`, `AGORA_IMPACT_REDIS_URL` (o `UPSTASH_REDIS_REST_URL`/`KV_REST_API_URL`), `AGORA_IMPACT_REDIS_TOKEN` (o `UPSTASH_REDIS_REST_TOKEN`/`KV_REST_API_TOKEN`), `AGORA_IMPACT_SALT`, `NEXT_PUBLIC_AGORA_IMPACT` (contador de cursos terminados + certificados emitidos; ninguna está puesta); `AGORA_ADMIN_USER`, `AGORA_ADMIN_PASSWORD` (panel `/agora/admin`; sin ellas, 404; ninguna está puesta); `RESEND_API_KEY` (contacto, preexistente); `VERCEL`, `VERCEL_ENV`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` (las pone Vercel).
 
 ---
 
@@ -184,8 +187,18 @@ Orden de commits:
 6. `7ffa4f3` **Seguridad:** CSP y cabeceras en `next.config.ts`; `/api/contact` con límites (nombre 100, correo 254, mensaje 5000 → 413), rechaza cuerpos no objeto, quita saltos de línea del nombre; `maxLength` equivalentes en `src/app/[locale]/contacto/page.tsx` (**único cambio a una página preexistente, pedido explícitamente por el usuario**).
 7. `fa3533b` `z-index: 100` del botón Limpiar (quedaba bajo el SVG de Blockly y se veía lavado).
 
+### 4.8 Consolidación + certificado con nombre fijo + contador de certificados + panel admin (2026-12-03)
+El usuario había trabajado desde varios lugares (esta terminal Windows, la web de Claude Code, un chat aparte) y pidió poner todo en una sola versión. `agora` local estaba exactamente en `fcfa55d` (sin commits propios divergentes, solo atrás); `git pull` (fast-forward) lo puso al día con `origin/agora` (`a964e58`, que ya traía los 9 commits de la ronda de arreglos de Talos de §4.7, incluido `HANDOFF.md`). Con autorización del usuario: `main` se puso al día con un fast-forward merge + push (FASE 1 del encargo).
+
+Luego, 3 commits sobre `agora` (cada uno con `build`/`lint` limpios):
+1. **Parte A — nombre fijo:** `src/lib/agora/certificates-storage.ts` (nuevo): localStorage aparte (`agora.certificados`, `{folio, nombre, enviado}` por curso) para no tocar la forma de `AgoraProgress`. `certificado/[curso]/page.tsx`: confirmación en pantalla (no `alert`/`confirm`) antes de la primera descarga; después, el campo de nombre queda de solo lectura con aviso. El candado se invalida solo si el folio guardado ya no coincide con el folio actual del curso (lo normal es que eso pase junto con un reinicio de progreso). `resetProgress` (`progress-context.tsx`) ahora también llama `clearCertificates()`.
+2. **Parte B — contador de certificados:** `src/lib/agora/impacto-server.ts` (nuevo) concentra la lógica de servidor que antes vivía solo en la ruta — la comparte con el panel admin. Certificados emitidos se cuentan por folio ÚNICO (`SADD`/`SCARD` en `agora:folios:<curso>`), aparte de los cursos terminados. El `POST` ahora también acepta `{tipo:"certificado", curso, folio}` (valida formato `AG-(TAL|EXP|ARB)-\d{6}` y que el prefijo sea del curso correcto). Se corrigió un bug: si faltaba el encabezado `Origin`, la petición pasaba igual — ahora se exige. Límite de 20 avisos por hora por IP, guardando solo `SHA-256(sal + IP)` en Redis con expiración (nunca la IP). Acepta las credenciales de Redis con los nombres propios (`AGORA_IMPACT_REDIS_URL/TOKEN`) o los que Vercel/Upstash ya ponen solos (`UPSTASH_REDIS_REST_URL/TOKEN`, `KV_REST_API_URL/TOKEN`). `impact.ts` ganó `reportCertificateIssued(courseId, folio)` — se llama una sola vez por folio, justo tras la primera descarga exitosa, y solo manda curso + folio (nunca el nombre).
+3. **Parte C — panel privado:** `src/app/[locale]/agora/admin/page.tsx` (nuevo, página dinámica, `noindex`, sin enlaces desde el sitio): tabla de cursos terminados + certificados emitidos por curso, total y hora de consulta; dice claramente si el contador está apagado. `src/proxy.ts` ahora combina el middleware de next-intl con una autenticación básica para cualquier ruta que termine en `/agora/admin` (con o sin prefijo de idioma): usuario/contraseña en `AGORA_ADMIN_USER`/`AGORA_ADMIN_PASSWORD`, comparados con `timingSafeEqual`; sin esas variables, 404 (antes de que next-intl intervenga).
+
+Verificado en local (`npm run start`, sin ninguna variable de entorno puesta): progreso sembrado a mano en `localStorage` (`window.localStorage.setItem("agora.progress", …)`, ya que el panel de pruebas de Ajustes no existe en build de producción) para llegar al certificado; confirmación → descarga → candado persiste tras recargar; `agora.certificados` se borra al reiniciar progreso; sin peticiones de red al contador (apagado) y sin errores de consola; `/es/agora/admin` y `/agora/admin` responden 404.
+
 ### Diferencias con el sitio original (respecto a `origin/main`)
-Solo: `CLAUDE.md`, `eslint.config.mjs`, `package.json`/lock, `src/app/[locale]/layout.tsx` (fuentes/metadata), `Header.tsx` (+1 línea de navegación), `src/content/site-data.ts` (+1), `es.json`/`en.json` (namespaces `agora.*`), `next.config.ts` (CSP), `/api/contact/route.ts` y `contacto/page.tsx` (límites). ⚠️ `next.config.ts`, `/api/contact` y `contacto/page.tsx` afectan al **sitio completo**: la CSP aplica a TODAS las páginas, no solo a Ágora.
+`CLAUDE.md`, `eslint.config.mjs`, `package.json`/lock, `src/app/[locale]/layout.tsx` (fuentes/metadata), `Header.tsx` (+1 línea de navegación), `src/content/site-data.ts` (+1), `es.json`/`en.json` (namespaces `agora.*`), `next.config.ts` (CSP), `/api/contact/route.ts` y `contacto/page.tsx` (límites), y `src/proxy.ts` (ahora además de next-intl, autenticación básica solo para rutas `/agora/admin`). ⚠️ `next.config.ts`, `/api/contact`, `contacto/page.tsx` y `src/proxy.ts` afectan al **sitio completo**: la CSP aplica a TODAS las páginas y el proxy corre en TODAS las rutas no estáticas (aunque la autenticación solo bloquea `/agora/admin`).
 
 ---
 
@@ -258,8 +271,9 @@ Las de §1 (CLAUDE.md y encargo). Además: commits terminan con
 ## 7. PENDIENTES (priorizados)
 
 ### Crítico
-1. **El usuario debe revisar la vista previa de Vercel de `agora`** (la CSP de `next.config.ts` aplica a todo el sitio): confirmar que no se bloquea nada (formulario de contacto, fuentes, imágenes, cualquier script de terceros del sitio original que no se probó). Resultado esperado: sin errores de CSP en consola en ninguna página, también las no-Ágora. ⚠️ Solo se probaron `/es/agora/*` en local.
-2. Decidir qué hacer con `talos-arreglos.bundle` del usuario: si existe, **no aplicarlo con `git pull`** sobre `agora` sin resolver conflictos (ver §5.18). Preguntar si se descarta o se compara.
+1. Los arreglos de Talos de §4.7 ya están en `main` (push autorizado por el usuario, FASE 1 de la consolidación de 2026-12-03) — ✅ resuelto, ya no es pendiente.
+2. ~~`talos-arreglos.bundle`~~ — resuelto: el usuario confirmó que esos arreglos ya estaban aplicados en `origin/agora` por otra vía (ver §5.18); no había commits divergentes que mezclar.
+3. **Certificado con nombre fijo + contador de certificados + panel admin (§4.8) están en `agora`, sin mergear a `main`** — el usuario decide cuándo. Antes de encender el contador en Vercel, crear `AGORA_IMPACT_SALT` además de las variables de Redis ya conocidas (ver §3 y §7.8); antes de usar el panel, crear `AGORA_ADMIN_USER`/`AGORA_ADMIN_PASSWORD`.
 
 ### Alta
 3. Probar lo que quedó sin verificar tras la ronda de arreglos (lista en §2): certificado con nombre de 60 caracteres y su PDF descargado (`html2canvas`/pdf en `certificate-pdf.ts`; ⚠️ el nuevo `useLayoutEffect` cambia el estilo por DOM, comprobar que el PDF lo refleja), fecha del certificado, «Probando… %», «Continuar», C++ propio del Jefe, Limpiar+Ctrl+Z.
@@ -269,7 +283,7 @@ Las de §1 (CLAUDE.md y encargo). Además: commits terminan con
 7. Revisión de textos y dificultad de Talos/Expediente por el usuario.
 
 ### Media
-8. Encender el contador de impacto (requiere acción del usuario): crear base Upstash Redis (plan gratis) o Vercel KV/Upstash; en Vercel → Environment Variables (Production): `AGORA_IMPACT_ENABLED=true`, `AGORA_IMPACT_REDIS_URL`, `AGORA_IMPACT_REDIS_TOKEN`, `NEXT_PUBLIC_AGORA_IMPACT=true` (esta se hornea al construir → nuevo deploy). Ver los números en `/api/agora/impacto`. Avisar en el aviso de privacidad del sitio. Decidir si se muestra en pantalla.
+8. Encender el contador de impacto (requiere acción del usuario): crear base Upstash Redis (plan gratis) o Vercel KV/Upstash (sus variables `UPSTASH_REDIS_REST_URL/TOKEN` o `KV_REST_API_URL/TOKEN` ya sirven tal cual, sin renombrar); en Vercel → Environment Variables (Production): `AGORA_IMPACT_ENABLED=true`, `AGORA_IMPACT_SALT` (cualquier cadena larga al azar — nunca reutilizar una clave de otra cosa), `NEXT_PUBLIC_AGORA_IMPACT=true` (esta se hornea al construir → nuevo deploy), más las credenciales de Redis. Ver los números completos (cursos terminados + certificados) en `/agora/admin` (requiere `AGORA_ADMIN_USER`/`AGORA_ADMIN_PASSWORD`); `/api/agora/impacto` (público) solo expone cursos terminados. Avisar en el aviso de privacidad del sitio. Decidir si se muestra en pantalla.
 9. Traducir al inglés los textos de Talos y Expediente (`src/lib/agora/content/*.ts`, `niveles.json`).
 10. Aplicar `scrollTo(0,0)` al cambiar de pantalla también en Expediente y Arbolito (solo Talos lo tiene).
 11. Dibujo para Dante Olvera; mejorar el SVG del Agente Bit.
@@ -283,16 +297,16 @@ Las de §1 (CLAUDE.md y encargo). Además: commits terminan con
 
 ## 8. PLAN PARA CONTINUAR
 
-**Punto exacto:** el trabajo está en `origin/agora` (`fa3533b`). El usuario va a ver la vista previa de Vercel. **No hay trabajo a medio hacer en el código.** No se ha hecho merge a `main` ni se debe hacer sin orden explícita.
+**Punto exacto (2026-12-03):** `agora` está en `fcc0532` (3 commits sobre `a964e58`: certificado con nombre fijo, contador de certificados, panel admin — ver §4.8), empujado a `origin/agora`. `main` está en `a964e58` (los arreglos de Talos de §4.7 ya están ahí). **No hay trabajo a medio hacer en el código** — build y lint limpios en cada commit. El merge de estos 3 commits a `main` está pendiente de que el usuario lo pida.
 
-**Siguiente paso:** esperar el resultado de la revisión del usuario de la vista previa; mientras tanto, ejecutar los pendientes 3–4 de §7 y añadir a la bitácora la sección de la ronda de arreglos (commit pequeño en `agora`).
+**Siguiente paso:** esperar el «sí» del usuario para el merge de `agora` → `main` (o sus correcciones, si pidió cambios); decirle las variables de entorno exactas para Vercel (§3 y §7.8) una vez confirmado.
 
 **Revisar antes de continuar**
 ```bash
-cd /home/user/spartans-8327-web
+# Windows: cd "C:\Users\andim_l27m\Desktop\spartans-8327-web" (o la ruta cloud si aplica)
 git branch --show-current          # debe ser agora
 git status --short                 # limpio
-git rev-parse --short HEAD         # fa3533b (o más nuevo si el usuario avanzó)
+git rev-parse --short HEAD         # fcc0532 (o más nuevo si el usuario avanzó)
 git fetch origin agora && git log --oneline origin/agora -3
 npm run lint && npm run build
 ```
@@ -308,7 +322,7 @@ npm run lint && npm run build
 
 ## 9. INFORMACIÓN CRÍTICA PARA LA SIGUIENTE CONVERSACIÓN
 
-- **Entorno:** contenedor cloud Linux (no la máquina del usuario). El usuario usa **Windows/PowerShell** (rutas `$env:USERPROFILE`). No hay máquina conectada; si necesitas archivos suyos, usa `list_computer_folders` → `request_computer_folder` o pídele que los suba al repo.
+- **Entorno:** puede ser un contenedor cloud Linux O la terminal Windows/PowerShell del usuario directamente (`C:\Users\andim_l27m\Desktop\spartans-8327-web`) — confirma con `pwd`/`Get-Location` al empezar, no asumas. En Windows, `npm run start` puede toparse con el puerto 3000 ocupado por un servidor viejo (`next dev`/`next start` de una sesión anterior sin cerrar): identifícalo con `Get-NetTCPConnection -LocalPort 3000` + `Get-CimInstance Win32_Process` antes de matarlo. Sin máquina conectada (sesión cloud), si necesitas archivos del usuario, usa `list_computer_folders` → `request_computer_folder` o pídele que los suba al repo.
 - **Subidas:** solo `git push origin agora`. Nunca `main`. Si un push es rechazado, `git fetch origin agora && git merge --no-edit FETCH_HEAD`, no forzar.
 - **Memoria (de la sesión):** el usuario prefiere que los trabajos escritos abran con un gancho narrativo (como el de este documento), sin perder veracidad.
 - **Aviso de la sesión sobre límites de uso:** durante la noche se agotó el límite de uso una vez; el usuario pidió seguir donde se quedó sin repetir trabajo.
@@ -329,8 +343,8 @@ npm run lint && npm run build
 3. **Respeta** las decisiones y restricciones de §1 y §6, sobre todo: solo rama `agora`, nada a `main`, sin claves en el código, personajes originales, migraciones de progreso antes de cambiar `AgoraProgress`, herramientas de prueba fuera de producción.
 4. **Verifica el estado real** antes de modificar nada (comandos de §8): rama, `git status`, HEAD, `lint` y `build`. El código manda sobre este documento.
 5. **No asumas que algo está terminado** porque aquí se dice «implementado»: lo marcado ⚠️ (§2) no fue probado; lo de «hardware real» nunca se probó.
-6. **Continúa desde el último punto** (§8): `agora` en `fa3533b`, ronda de arreglos de Talos aplicada y subida, a la espera de la revisión del usuario en Vercel. Atiende primero §7 Crítico/Alta.
+6. **Continúa desde el último punto** (§8): `agora` en `fcc0532` (certificado con nombre fijo + contador de certificados + panel admin, §4.8), subido a `origin/agora`, a la espera de que el usuario pida el merge a `main`. Atiende primero §7 Crítico/Alta.
 7. **Mantén la continuidad:** tras cada fase o cambio relevante actualiza `docs/agora-bitacora.md` (incluye la sección faltante de la ronda de arreglos) y, si procede, este `HANDOFF.md`; haz commits pequeños con mensaje claro y los trailers de §6; informa de qué se verificó y qué no, sin exagerar.
 8. Si algo de este documento contradice la realidad del repositorio, **dilo al usuario** y corrige el documento.
 
-*Este archivo se generó solo con lectura del repositorio y del historial de la sesión; no contiene credenciales. Estado documentado: rama `agora`, HEAD `fa3533b`.*
+*Este archivo se generó solo con lectura del repositorio y del historial de la sesión; no contiene credenciales. Estado documentado (2026-12-03): rama `agora`, HEAD `fcc0532`; `main` en `a964e58`.*
