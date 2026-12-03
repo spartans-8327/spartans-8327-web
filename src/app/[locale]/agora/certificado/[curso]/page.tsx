@@ -13,14 +13,15 @@ import BackToSiteLink from "@/components/agora/BackToSiteLink";
 import AgoraNavBar from "@/components/agora/AgoraNavBar";
 
 const COURSE_FILE_LABEL: Record<CourseId, string> = { talos: "Talos", caso: "Expediente8327", arbolito: "Arbolito" };
-const NAME_MAX_LENGTH = 40;
+const NAME_MAX_LENGTH = 60;
 
 function isCourseId(value: string): value is CourseId {
   return (COURSE_IDS as readonly string[]).includes(value);
 }
 
-function formatDateEs(): string {
-  return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+function formatDateEs(iso?: string): string {
+  const d = iso ? new Date(iso) : new Date();
+  return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", year: "numeric" }).format(isNaN(d.getTime()) ? new Date() : d);
 }
 
 export default function CertificadoCursoPage({ params }: { params: Promise<{ curso: string }> }) {
@@ -89,6 +90,10 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
   const rank = getCourseRank(courseId);
   const badgeLabel = tBadges(COURSES[courseId].badgeId);
   const minutes = getCourseMinutes(courseId);
+  // La fecha es la del último nivel requerido que se terminó, no la de hoy.
+  const requeridos = COURSES[courseId].levels.filter((l) => l.required !== false);
+  const ultimo = requeridos[requeridos.length - 1];
+  const fechaIso = progress.courses[courseId].levels[ultimo.id]?.completedAt;
 
   return (
     <div className="agora__pantalla agora-certificado">
@@ -103,7 +108,7 @@ export default function CertificadoCursoPage({ params }: { params: Promise<{ cur
               ref={artRef}
               courseId={courseId}
               name={name.trim()}
-              dateLabel={formatDateEs()}
+              dateLabel={formatDateEs(fechaIso)}
               folio={folio}
               starsEarned={starsEarned}
               starsMax={starsMax}

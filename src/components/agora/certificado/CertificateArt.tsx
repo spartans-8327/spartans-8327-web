@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef, useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import type { CourseId, Rank } from "@/lib/agora/catalog";
 
@@ -133,6 +133,17 @@ const CertificateArt = forwardRef<HTMLDivElement, CertificateArtProps>(function 
   const tCursos = useTranslations("agora.cursos");
   const tRango = useTranslations("agora.rangos");
   const colors = CERT_COLORS[courseId];
+  // El nombre va en UNA línea: la letra se achica sola (mínimo 26 px) hasta
+  // caber, sin cambiar la altura del renglón.
+  const nameRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = nameRef.current;
+    if (!el) return;
+    el.style.fontSize = "60px";
+    const avail = 640;
+    const w = el.scrollWidth;
+    if (w > avail) el.style.fontSize = `${Math.max(26, Math.floor((60 * avail) / w))}px`;
+  }, [name]);
 
   return (
     <div
@@ -246,15 +257,21 @@ const CertificateArt = forwardRef<HTMLDivElement, CertificateArtProps>(function 
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: -2 }}>
             <Laurel />
             <span
+              ref={nameRef}
               style={{
                 fontFamily: "'Great Vibes', cursive",
                 fontSize: 60,
                 color: name ? "#3b2a1e" : "#b8a67c",
-                lineHeight: 1.15,
+                height: 69,
+                lineHeight: "69px",
+                whiteSpace: "nowrap",
                 padding: "0 10px",
                 borderBottom: "2px solid #b8893a",
                 minWidth: 440,
+                maxWidth: 660,
                 display: "inline-block",
+                overflow: "hidden",
+                textAlign: "center",
               }}
             >
               {name || t("nombrePlaceholder")}
@@ -342,11 +359,12 @@ const CertificateArt = forwardRef<HTMLDivElement, CertificateArtProps>(function 
         </div>
 
         <div style={{ position: "absolute", left: 96, right: 96, bottom: 46, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 250 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 310 }}>
             <span style={{ fontFamily: "'Cinzel', serif", fontSize: 18, fontWeight: 600, color: "#3b2a1e" }}>{dateLabel}</span>
             <span
               style={{
-                width: 230,
+                width: 290,
+                whiteSpace: "nowrap",
                 borderTop: "2px solid #3b2a1e",
                 marginTop: 4,
                 paddingTop: 4,
@@ -380,11 +398,12 @@ const CertificateArt = forwardRef<HTMLDivElement, CertificateArtProps>(function 
               style={{ position: "relative", marginTop: -8 }}
             />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 250 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 310 }}>
             <span style={{ fontFamily: "'Cinzel', serif", fontSize: 18, fontWeight: 600, color: "#3b2a1e" }}>{t("firmaSpartans")}</span>
             <span
               style={{
-                width: 230,
+                width: 290,
+                whiteSpace: "nowrap",
                 borderTop: "2px solid #3b2a1e",
                 marginTop: 4,
                 paddingTop: 4,
