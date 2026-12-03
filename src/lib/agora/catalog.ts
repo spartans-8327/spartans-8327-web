@@ -39,7 +39,7 @@ export const COURSES: Record<CourseId, CourseDef> = {
   talos: {
     id: "talos",
     badgeId: "forjador-de-talos",
-    available: false,
+    available: true,
     levels: [
       { id: "prologo", minutes: 5, baseXp: 20 },
       { id: "ojo", minutes: 7, baseXp: 28 },

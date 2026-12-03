@@ -8,7 +8,7 @@
 | Fase | Estado |
 |---|---|
 | 2 · El arbolito que aprendió a ver | ✅ Terminada (`available: true`) — falta que tú pruebes la cámara real y MobileNet real (ver «Cómo probar») |
-| 3 · El despertar de Talos | ⏳ pendiente |
+| 3 · El despertar de Talos | ✅ Terminada (`available: true`) — falta que pruebes el sonido (buzzer) y el código C++ en un Arduino real |
 | 4 · Expediente 8327 | ⏳ pendiente |
 | 5 · Contador de impacto (apagado) | ⏳ pendiente |
 | Repaso final | ⏳ pendiente |
@@ -40,3 +40,25 @@
 - **Cámara real y MobileNet real**: en mi entorno no hay cámara real ni acceso a TensorFlow Hub. Probé con cámara falsa de Chromium (el flujo de video, grabar, entrenar funcionan) y con el extractor de respaldo. Prueba tú: abre `/es/agora/arbolito` → «Entendido, encender mi cámara» → Nivel 1, graba mano abierta / nada → Nivel 2, entrena y prueba. Si abajo sale el aviso naranja «Modo básico», es que MobileNet no se pudo descargar (revisa red).
 - **Permiso de cámara denegado**: el código ofrece el modo sin cámara, pero no pude simular el rechazo del permiso en mi navegador de pruebas. Pruébalo negando el permiso.
 - **Arduino real (Web Serial)**: no tengo Arduino aquí. Necesitas Chrome/Edge, Arduino UNO con la tira WS2812B, el código del botón «Ver código para Arduino», y en el bonus pulsa «Conectar Arduino». Manda `0` (apagar), `1` (luces), `2` (fiesta) a 9600 baudios.
+
+
+## Fase 3 · El despertar de Talos
+
+### Qué se hizo
+Portada, mapa, prólogo (placa Arduino interactiva + cerrar el circuito 5V→resistencia→LED→GND), niveles 1–6 (ojo, latido, señales, tacto, voz, vista), jefe final (vigilancia: sensor + LED + alarma + servo), cierre (código C++ completo + enlaces a Tinkercad Circuits y Arduino IDE), botón «</> C++» en cada nivel y certificado al terminar. Verifiqué con navegador automatizado que cada nivel se supera con una solución real (bloques cargados) y que una solución incorrecta NO pasa; el recorrido completo (prólogo → cierre → certificado) funciona con progreso vacío.
+
+### Decisiones que tomé por mi cuenta
+1. **Blockly 13** con bloques propios en español (`src/lib/agora/talos/blocks.ts`). Los archivos de medios de Blockly (íconos de zoom/papelera) los copié a `public/agora/blockly-media/` para no depender de un servidor externo.
+2. **Simulador propio sin `eval`**: un intérprete recorre el JSON de Blockly (`simulator.ts`) en tiempo virtual (velocidad ×1/×2/×4), registra cada cambio de pin/tono/servo y la misión se revisa sobre ese registro (`levels.ts`). Así hay varias soluciones válidas.
+3. **Generador de C++ propio** (`program.ts`): `al iniciar` → `setup()`, el bloque `por siempre` → `loop()`.
+4. **Pines**: LED rojo 13, amarillo 12, verde 11, botón 2, sensor de luz A0 (umbral ≈400), buzzer 8, servo 6.
+5. **Estrellas** = el mínimo entre las de bloques usados (p. ej. nivel 1: ≤1 bloque 3★, ≤2 bloques 2★) y las de pistas (0/1/2+ → 3/2/1★). Cada pista −10 XP.
+6. **Modo «A mano»** en niveles con botón o sensor de luz: corre el programa sin misión y puedes presionar el botón / mover el deslizador.
+7. En pantallas angostas la caja de bloques se vuelve una categoría «Bloques» que se abre al tocarla (la fija tapaba el área de trabajo).
+8. Textos del curso en `src/lib/agora/content/talos.ts` y `levels.ts` (solo español por ahora).
+9. El botón de pruebas `window.__talosLoad` del editor solo existe fuera de producción.
+
+### Cómo probar
+- **Buzzer (sonido)**: no pude oír el audio en mi entorno. En el nivel 5 (La voz) arma «repetir 2 veces» con tres «sonar nota» (262, 330, 392) y pulsa PROBAR: debe sonar un tono cuadrado suave.
+- **Arduino real**: el código del botón «</> C++» y el del cierre están pensados para Arduino UNO con el cableado del kit (ver cierre). No lo cargué en una placa real; pégalo en Tinkercad Circuits para comprobarlo.
+- Móvil: arrastrar bloques con el dedo se probó solo con emulación de pantalla (no con un teléfono real).
