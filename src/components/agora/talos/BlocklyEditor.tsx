@@ -26,6 +26,8 @@ export default function BlocklyEditor({ toolbox, withVariable, onChange, label }
   const host = useRef<HTMLDivElement>(null);
   const cb = useRef(onChange);
   const [ready, setReady] = useState(false);
+  const [confirmar, setConfirmar] = useState(false);
+  const clearRef = useRef<() => void>(() => undefined);
 
   useEffect(() => {
     cb.current = onChange;
@@ -46,7 +48,7 @@ export default function BlocklyEditor({ toolbox, withVariable, onChange, label }
       }
       // En pantallas angostas la caja de bloques fija taparía el área de
       // trabajo: se usa una categoría que se abre al tocarla y se cierra sola.
-      const narrow = host.current.clientWidth < 560;
+      const narrow = window.innerWidth < 560;
       const tb = toolbox as { contents: unknown[] };
       const toolboxDef = narrow
         ? { kind: "categoryToolbox", contents: [{ kind: "category", name: "Bloques", colour: "#a8432a", contents: tb.contents }] }
@@ -67,9 +69,20 @@ export default function BlocklyEditor({ toolbox, withVariable, onChange, label }
       }
       if (withVariable) ws.getVariableMap().createVariable("nota");
       Blockly.serialization.workspaces.load(
-        { blocks: { languageVersion: 0, blocks: [{ type: "al_iniciar", x: narrow ? 104 : 24, y: 24, deletable: false, movable: false }] } },
+        { blocks: { languageVersion: 0, blocks: [{ type: "al_iniciar", x: 8, y: 24, deletable: false, movable: false }] } },
         ws
       );
+      // «Limpiar»: deja solo «al iniciar Talos». Va en un grupo de eventos
+      // para poder deshacerlo de una vez con Ctrl+Z.
+      const w2 = ws;
+      clearRef.current = () => {
+        Blockly.Events.setGroup(true);
+        for (const b of w2.getTopBlocks(false)) {
+          if (b.type === "al_iniciar") b.getInputTargetBlock("DO")?.dispose(true);
+          else b.dispose(true);
+        }
+        Blockly.Events.setGroup(false);
+      };
       ws.addChangeListener((e: { isUiEvent?: boolean }) => {
         if (e.isUiEvent) return;
         cb.current(Blockly.serialization.workspaces.save(ws!) as ProgramJson);
@@ -92,6 +105,23 @@ export default function BlocklyEditor({ toolbox, withVariable, onChange, label }
     <div className="tl-editor" role="group" aria-label={label}>
       <div ref={host} className="tl-editor__host" />
       {!ready && <p className="tl-editor__cargando">…</p>}
+      {ready && (
+        <button
+          type="button"
+          className="tl-editor__limpiar"
+          onClick={() => {
+            if (!confirmar) {
+              setConfirmar(true);
+              window.setTimeout(() => setConfirmar(false), 3000);
+              return;
+            }
+            clearRef.current();
+            setConfirmar(false);
+          }}
+        >
+          {confirmar ? "¿Seguro? Toca otra vez" : "Limpiar"}
+        </button>
+      )}
     </div>
   );
 }

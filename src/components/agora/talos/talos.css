@@ -86,7 +86,12 @@
 .tl-aviso { margin: 0; font-weight: 800; color: #9c2a18; }
 .tl-exito-linea { margin: 0; font-weight: 900; color: #1f7a38; }
 
-.tl-editor { position: relative; border: 3px solid var(--tl-oscuro); border-radius: 12px; overflow: hidden; background: #fff; height: clamp(340px, 52vh, 560px); }
+/* El preflight de Tailwind pone display:block a todos los svg y le gana al
+   atributo display="none" de Blockly: la barra de scroll de la caja de bloques
+   quedaba visible encima del área de trabajo. */
+.tl .injectionDiv svg[display="none"], .tl .injectionDiv g[display="none"] { display: none; }
+.tl-editor { position: relative; border: 3px solid var(--tl-oscuro); border-radius: 12px; overflow: hidden; background: #fff; height: clamp(380px, calc(100dvh - 190px), 1000px); }
+.tl-editor__limpiar { position: absolute; left: 8px; bottom: 8px; z-index: 5; min-height: 36px; padding: 0 12px; border: 3px solid var(--tl-oscuro); border-radius: 10px; background: var(--tl-papel); color: var(--tl-oscuro); font-weight: 900; cursor: pointer; }
 .tl-editor__host { position: absolute; inset: 0; }
 .tl-editor__cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-weight: 900; }
 .tl-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
