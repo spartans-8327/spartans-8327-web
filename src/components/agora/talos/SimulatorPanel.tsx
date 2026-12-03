@@ -24,53 +24,56 @@ export default function SimulatorPanel({ state, controles, manual, onButton, onL
   const angle = -90 + (state.servo / 180) * 180; // 0° = izquierda, 180° = derecha
   return (
     <div className="tl-sim">
-      <svg viewBox="0 0 360 200" role="img" aria-label="Simulador de Talos" className="tl-sim__svg">
-        <rect x="4" y="4" width="352" height="192" rx="14" fill="#1d3a33" stroke="#0e1f1b" strokeWidth="3" />
+      <svg viewBox="0 0 300 250" role="img" aria-label="Simulador de Talos" className="tl-sim__svg">
+        <rect x="3" y="3" width="294" height="244" rx="14" fill="#1d3a33" stroke="#0e1f1b" strokeWidth="3" />
         {LEDS.map((l, i) => {
           const on = state.pins[l.pin] === 1;
-          const cx = 50 + i * 60;
+          const cx = 40 + i * 62;
           return (
             <g key={l.id} data-led={l.id} data-on={on ? "1" : "0"}>
-              {on && <circle cx={cx} cy="60" r="26" fill={l.color} opacity="0.35" />}
-              <circle cx={cx} cy="60" r="14" fill={on ? l.color : "#35403d"} stroke="#0e1f1b" strokeWidth="3" />
-              <text x={cx} y="94" textAnchor="middle" fontSize="10" fontWeight="800" fill="#cfe9dd">{`pin ${l.pin}`}</text>
+              {on && <circle cx={cx} cy="52" r="26" fill={l.color} opacity="0.35" />}
+              <circle cx={cx} cy="52" r="14" fill={l.color} fillOpacity={on ? 1 : 0.3} stroke={on ? "#fff" : l.color} strokeWidth="3" />
+              <text x={cx} y="86" textAnchor="middle" fontSize="14" fontWeight="800" fill="#cfe9dd">{l.id}</text>
+              <text x={cx} y="102" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9fc4b4">{`pin ${l.pin}`}</text>
             </g>
           );
         })}
         {/* buzzer */}
         <g data-buzzer={state.tone > 0 ? "1" : "0"}>
-          <circle cx="250" cy="60" r="16" fill="#222" stroke="#0e1f1b" strokeWidth="3" />
-          <circle cx="250" cy="60" r="4" fill="#555" />
+          <circle cx="238" cy="52" r="16" fill="#222" stroke="#0e1f1b" strokeWidth="3" />
+          <circle cx="238" cy="52" r="4" fill="#555" />
           {state.tone > 0 && (
             <g fill="none" stroke="#ffd23f" strokeWidth="3" strokeLinecap="round">
-              <path d="M274 48 q8 12 0 24" />
-              <path d="M282 42 q13 18 0 36" />
+              <path d="M262 42 q7 10 0 20" />
+              <path d="M270 36 q11 16 0 32" />
             </g>
           )}
-          <text x="250" y="94" textAnchor="middle" fontSize="10" fontWeight="800" fill="#cfe9dd">
-            {state.tone > 0 ? `${state.tone} Hz` : "buzzer 8"}
-          </text>
+          <text x="245" y="86" textAnchor="middle" fontSize="14" fontWeight="800" fill="#cfe9dd">buzzer</text>
+          <text x="245" y="102" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9fc4b4">{state.tone > 0 ? `${state.tone} Hz` : "pin 8"}</text>
         </g>
         {/* botón */}
         <g data-boton={state.button ? "1" : "0"}>
-          <rect x="30" y="118" width="40" height="40" rx="8" fill="#2a2f2e" stroke="#0e1f1b" strokeWidth="3" />
-          <circle cx="50" cy="138" r={state.button ? 10 : 13} fill={state.button ? "#e0b13a" : "#c93a2a"} />
-          <text x="50" y="176" textAnchor="middle" fontSize="10" fontWeight="800" fill="#cfe9dd">botón 2</text>
+          <rect x="22" y="130" width="40" height="40" rx="8" fill="#2a2f2e" stroke="#0e1f1b" strokeWidth="3" />
+          <circle cx="42" cy="150" r={state.button ? 10 : 13} fill={state.button ? "#e0b13a" : "#c93a2a"} />
+          <text x="42" y="192" textAnchor="middle" fontSize="14" fontWeight="800" fill="#cfe9dd">botón</text>
+          <text x="42" y="208" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9fc4b4">pin 2</text>
         </g>
         {/* sensor de luz */}
         <g data-luz={Math.round(state.light)}>
-          <circle cx="130" cy="138" r="18" fill="#caa23a" stroke="#0e1f1b" strokeWidth="3" opacity={0.35 + (state.light / 1023) * 0.65} />
-          <path d="M120 138 q5 -8 10 0 t10 0" fill="none" stroke="#0e1f1b" strokeWidth="2.5" />
-          <text x="130" y="176" textAnchor="middle" fontSize="10" fontWeight="800" fill="#cfe9dd">{`A0 = ${Math.round(state.light)}`}</text>
+          <circle cx="116" cy="150" r="18" fill="#caa23a" stroke="#0e1f1b" strokeWidth="3" opacity={0.35 + (state.light / 1023) * 0.65} />
+          <path d="M106 150 q5 -8 10 0 t10 0" fill="none" stroke="#0e1f1b" strokeWidth="2.5" />
+          <text x="116" y="192" textAnchor="middle" fontSize="14" fontWeight="800" fill="#cfe9dd">luz</text>
+          <text x="116" y="208" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9fc4b4">{`A0 = ${Math.round(state.light)}`}</text>
         </g>
         {/* servo */}
         <g data-servo={state.servo}>
-          <rect x="226" y="120" width="70" height="40" rx="6" fill="#335" stroke="#0e1f1b" strokeWidth="3" />
-          <g transform={`translate(261 130) rotate(${angle})`}>
+          <rect x="188" y="136" width="80" height="40" rx="6" fill="#335" stroke="#0e1f1b" strokeWidth="3" />
+          <g transform={`translate(228 146) rotate(${angle})`}>
             <rect x="-4" y="-46" width="8" height="46" rx="4" fill="#ffd23f" stroke="#0e1f1b" strokeWidth="2" />
           </g>
-          <circle cx="261" cy="130" r="6" fill="#ddd" stroke="#0e1f1b" strokeWidth="2" />
-          <text x="261" y="176" textAnchor="middle" fontSize="10" fontWeight="800" fill="#cfe9dd">{`servo 6 · ${state.servo}°`}</text>
+          <circle cx="228" cy="146" r="6" fill="#ddd" stroke="#0e1f1b" strokeWidth="2" />
+          <text x="228" y="192" textAnchor="middle" fontSize="14" fontWeight="800" fill="#cfe9dd">servo</text>
+          <text x="228" y="208" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9fc4b4">{`pin 6 · ${state.servo}°`}</text>
         </g>
       </svg>
       {(controles.boton || controles.luz) && (

@@ -22,7 +22,7 @@
   box-shadow: inset 0 -5px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.3), 0 4px 0 var(--tl-oscuro);
 }
 .tl-btn small { opacity: .85; font-size: .7rem; }
-.tl-btn--verde { background: #2f9e4a; }
+.tl-btn--verde { background: #1f7a38; }
 .tl-btn--rojo { background: #c4321f; }
 .tl-btn--claro { background: var(--tl-papel); color: var(--tl-oscuro); }
 .tl-btn--grande { min-height: 56px; font-size: 1.3rem; padding: 0 28px; }
