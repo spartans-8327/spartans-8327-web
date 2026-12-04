@@ -403,6 +403,7 @@
       "xpGanada": "XP ganada",
       "tiempo": "Tiempo",
       "pistasUsadas": "Pistas usadas: {n}",
+      "intentosFallidos": "Intentos fallidos: {n}",
       "insigniaNueva": "Insignia nueva: {nombre}",
       "rango": "Rango",
       "xpParaSiguiente": "{xp} XP para {rango}",

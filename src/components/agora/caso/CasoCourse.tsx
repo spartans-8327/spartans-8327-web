@@ -41,6 +41,7 @@ export default function CasoCourse() {
       {view.kind === "fin" &&
         (() => {
           const isLast = view.id === "acusacion";
+          const isBonus = view.id === "bonus";
           const next = LEVELS[number(view.id) + 1];
           return (
             <LevelFinish
@@ -49,8 +50,16 @@ export default function CasoCourse() {
               levelId={view.id}
               levelLabel={CASO.tablero.pistaNombre[view.id]}
               outcome={view.outcome}
-              nextLabel={isLast ? CASO.victoria.verCertificado : undefined}
-              onNextLevel={isLast ? () => router.push("/agora/certificado/caso") : next && next.required !== false ? () => setView({ kind: "nivel", id: next.id, attempt: 0 }) : undefined}
+              nextLabel={isLast || isBonus ? CASO.victoria.verCertificado : undefined}
+              onNextLevel={
+                isLast || isBonus
+                  ? () => router.push("/agora/certificado/caso")
+                  : next && next.required !== false
+                    ? () => setView({ kind: "nivel", id: next.id, attempt: 0 })
+                    : undefined
+              }
+              extraLabel={isLast ? CASO.victoria.irBonus : undefined}
+              onExtra={isLast ? () => setView({ kind: "nivel", id: "bonus", attempt: 0 }) : undefined}
               onRetry={() => setView({ kind: "nivel", id: view.id, attempt: view.attempt + 1 })}
             />
           );

@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
 type Props = {
   initial: string;
   onChange: (text: string) => void;
   onRun: () => void;
   label: string;
+};
+
+export type SqlEditorHandle = {
+  /** Inserta texto en la posición del cursor (o reemplaza la selección) y regresa el foco al editor. */
+  insertText: (text: string) => void;
 };
 
 declare global {
@@ -17,8 +22,9 @@ declare global {
 
 // Editor de SQL con colores (CodeMirror 6). Se carga solo dentro del curso con
 // import() dinámico. El padre lo remonta con `key` en cada paso.
-export default function SqlEditor({ initial, onChange, onRun, label }: Props) {
+const SqlEditor = forwardRef<SqlEditorHandle, Props>(function SqlEditor({ initial, onChange, onRun, label }, ref) {
   const host = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<import("@codemirror/view").EditorView | null>(null);
   const onChangeRef = useRef(onChange);
   const onRunRef = useRef(onRun);
   useEffect(() => {
@@ -26,8 +32,21 @@ export default function SqlEditor({ initial, onChange, onRun, label }: Props) {
     onRunRef.current = onRun;
   });
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      insertText(text: string) {
+        const view = viewRef.current;
+        if (!view) return;
+        const { from, to } = view.state.selection.main;
+        view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length } });
+        view.focus();
+      },
+    }),
+    []
+  );
+
   useEffect(() => {
-    let view: import("@codemirror/view").EditorView | null = null;
     let disposed = false;
     (async () => {
       const [{ EditorView, keymap }, { basicSetup }, { sql, SQLite }, { Prec }] = await Promise.all([
@@ -37,7 +56,7 @@ export default function SqlEditor({ initial, onChange, onRun, label }: Props) {
         import("@codemirror/state"),
       ]);
       if (disposed || !host.current) return;
-      view = new EditorView({
+      const view = new EditorView({
         parent: host.current,
         doc: initial,
         extensions: [
@@ -57,15 +76,17 @@ export default function SqlEditor({ initial, onChange, onRun, label }: Props) {
           }),
         ],
       });
+      viewRef.current = view;
       onChangeRef.current(initial);
       // Solo para pruebas automáticas; el empaquetador lo elimina en producción.
       if (process.env.NODE_ENV !== "production") {
-        window.__casoSetSql = (text) => view?.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+        window.__casoSetSql = (text) => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
       }
     })();
     return () => {
       disposed = true;
-      view?.destroy();
+      viewRef.current?.destroy();
+      viewRef.current = null;
       if (process.env.NODE_ENV !== "production") window.__casoSetSql = undefined;
     };
     // Se crea una vez por paso (el padre lo remonta con key).
@@ -73,4 +94,6 @@ export default function SqlEditor({ initial, onChange, onRun, label }: Props) {
   }, []);
 
   return <div ref={host} className="cs-editor" />;
-}
+});
+
+export default SqlEditor;

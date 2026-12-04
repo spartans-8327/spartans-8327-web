@@ -8,7 +8,13 @@ import { recordLevelResult as previewResult } from "@/lib/agora/progress-storage
 import { reportCourseCompleted } from "@/lib/agora/impact";
 import VictoryScreen from "@/components/agora/VictoryScreen";
 
-export type LevelOutcome = { stars: 1 | 2 | 3; hintsUsed: number; elapsedSeconds: number };
+export type LevelOutcome = {
+  stars: 1 | 2 | 3;
+  hintsUsed: number;
+  elapsedSeconds: number;
+  /** Intentos fallidos que bajaron las estrellas (p. ej. acusaciones equivocadas); omitir si no aplica. */
+  failedAttempts?: number;
+};
 
 type Props = {
   courseId: CourseId;
@@ -18,6 +24,9 @@ type Props = {
   /** undefined = no hay siguiente nivel */
   onNextLevel?: () => void;
   nextLabel?: string;
+  /** Botón adicional opcional entre el principal y "Repetir" (p. ej. "Ir al bonus"). */
+  extraLabel?: string;
+  onExtra?: () => void;
   onRetry: () => void;
 };
 
@@ -26,7 +35,7 @@ type Props = {
 // VictoryScreen compartida. Detecta si este resultado desbloqueó la insignia
 // del curso comparando el progreso antes/después con la función pura de
 // progress-storage (la misma que usa el contexto).
-export default function LevelFinish({ courseId, levelId, levelLabel, outcome, onNextLevel, nextLabel, onRetry }: Props) {
+export default function LevelFinish({ courseId, levelId, levelLabel, outcome, onNextLevel, nextLabel, extraLabel, onExtra, onRetry }: Props) {
   const { progress, recordLevelResult } = useAgoraProgress();
   const tBadges = useTranslations("agora.badges");
   const recorded = useRef(false);
@@ -56,9 +65,12 @@ export default function LevelFinish({ courseId, levelId, levelLabel, outcome, on
       xpEarned={xpEarned}
       elapsedSeconds={outcome.elapsedSeconds}
       hintsUsed={outcome.hintsUsed}
+      failedAttempts={outcome.failedAttempts}
       newBadgeLabel={badgeLabel}
       onNextLevel={onNextLevel}
       nextLabel={nextLabel}
+      extraLabel={extraLabel}
+      onExtra={onExtra}
       onRetry={onRetry}
     />
   );

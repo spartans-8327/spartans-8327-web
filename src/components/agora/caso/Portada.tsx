@@ -1,17 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { CASO } from "@/lib/agora/content/caso";
 import { useAgoraProgress } from "@/lib/agora/progress-context";
-import { COURSES } from "@/lib/agora/catalog";
+import { PISTA_IDS } from "@/lib/agora/caso/niveles";
 import BackToSiteLink from "@/components/agora/BackToSiteLink";
 
 // Portada (diseño CasoPortada): tablero de corcho con notas y el sello de caso abierto.
 export default function Portada({ onPlay }: { onPlay: () => void }) {
   const P = CASO.portada;
-  const { progress } = useAgoraProgress();
+  const router = useRouter();
+  const tRango = useTranslations("agora.rangos");
+  const { progress, getCourseRank, isCourseComplete } = useAgoraProgress();
   const [como, setComo] = useState(false);
-  const hechas = COURSES.caso.levels.filter((l) => progress.courses.caso.levels[l.id]).length;
+  const hechas = PISTA_IDS.filter((id) => progress.courses.caso.levels[id]).length;
+  const terminado = isCourseComplete("caso");
+  const rango = tRango(getCourseRank("caso"));
   return (
     <div className="agora__pantalla cs-portada">
       <div className="cs-portada__volver"><BackToSiteLink /></div>
@@ -32,15 +38,20 @@ export default function Portada({ onPlay }: { onPlay: () => void }) {
         <div className="cs-portada__botones">
           <button type="button" className="cs-btn cs-btn--grande cs-btn--verde" onClick={onPlay}>{P.abrir}</button>
           <button type="button" className="cs-btn cs-btn--grande cs-btn--claro" onClick={() => setComo(true)}>{P.como}</button>
+          {terminado && (
+            <button type="button" className="cs-btn cs-btn--grande cs-btn--verde" onClick={() => router.push("/agora/certificado/caso")}>
+              {CASO.victoria.verCertificado}
+            </button>
+          )}
         </div>
-        <p className="cs-portada__rango">{P.rango(hechas)}</p>
+        <p className="cs-portada__rango">{terminado ? P.rangoCerrado(rango) : P.rangoAbierto(hechas, PISTA_IDS.length, rango)}</p>
         <p className="cs-portada__detalle">{P.detalle}</p>
       </div>
       {como && (
         <div className="cs-modal" role="dialog" aria-modal="true" aria-label={P.comoTitulo}>
           <div className="cs-modal__caja">
             <h2>{P.comoTitulo}</h2>
-            <ol>{P.comoPasos.map((p) => <li key={p}>{p}</li>)}</ol>
+            <ol>{P.comoPasos(PISTA_IDS.length).map((p) => <li key={p}>{p}</li>)}</ol>
             <button type="button" className="cs-btn cs-btn--verde" onClick={() => setComo(false)} autoFocus>{P.cerrar}</button>
           </div>
         </div>

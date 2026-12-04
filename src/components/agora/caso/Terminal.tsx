@@ -4,17 +4,24 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Database } from "sql.js";
 import { CASO } from "@/lib/agora/content/caso";
 import { useLevelClock, starsFromHints } from "@/lib/agora/course/use-level-clock";
-import { compararResultados, faltantes } from "@/lib/agora/caso/comparar.mjs";
+import { compararResultados, faltantes, limpiarSql } from "@/lib/agora/caso/comparar.mjs";
 import { openEventDb, readSchema, runQuery, type RunOutcome, type TableSchema } from "@/lib/agora/caso/db";
-import { NIVELES, etiquetaRequisito } from "@/lib/agora/caso/niveles";
+import { NIVELES, PISTA_IDS, etiquetaRequisito } from "@/lib/agora/caso/niveles";
 import type { LevelOutcome } from "@/components/agora/course/LevelFinish";
-import SqlEditor from "./SqlEditor";
+import SqlEditor, { type SqlEditorHandle } from "./SqlEditor";
 import ResultTable from "./ResultTable";
 import { BitBubble } from "./Bit";
 
 type Props = { levelId: string; levelNumber: number; onDone: (o: LevelOutcome) => void; onExit: () => void };
 
 const T = CASO.terminal;
+const SIMBOLOS = ["*", "'", "(", ")", "%", ";", "="];
+
+/** Heurística: OR combinado con AND sin paréntesis alrededor del OR — causa típica de "filas de más". */
+function orSinParentesis(sql: string): boolean {
+  const s = limpiarSql(sql);
+  return /\bor\b/i.test(s) && /\band\b/i.test(s) && !/\([^()]*\bor\b[^()]*\)/i.test(s);
+}
 
 export default function Terminal({ levelId, levelNumber, onDone, onExit }: Props) {
   const nivel = NIVELES[levelId];
@@ -29,9 +36,15 @@ export default function Terminal({ levelId, levelNumber, onDone, onExit }: Props
   const [ayudas, setAyudas] = useState(0); // ayudas mostradas en el paso actual
   const [panel, setPanel] = useState<"esquema" | "manual" | null>(null);
   const [resuelto, setResuelto] = useState(false);
+  const [continuacion, setContinuacion] = useState<string | null>(null);
   const sqlRef = useRef("");
+  const editorRef = useRef<SqlEditorHandle>(null);
   const tarea = nivel.tareas[paso];
   const ultima = paso === nivel.tareas.length - 1;
+  // Al avanzar de paso dentro del mismo nivel, se deja la consulta anterior en
+  // el editor (en vez de reiniciar con tarea.inicio) para que se pueda seguir
+  // construyendo sobre ella; el primer paso sí usa su propio inicio.
+  const inicial = paso === 0 ? tarea.inicio : (continuacion ?? tarea.inicio);
 
   useEffect(() => {
     let vivo = true;
@@ -64,9 +77,10 @@ export default function Terminal({ levelId, levelNumber, onDone, onExit }: Props
       setResuelto(true);
       return;
     }
+    const demasiadas = c.motivo === "filas" && r.values.length > referencia.values.length;
     const msg =
       c.motivo === "columnas" ? T.columnas(r.columns.length, referencia.columns.length)
-      : c.motivo === "filas" ? T.nFilas(r.values.length, referencia.values.length)
+      : c.motivo === "filas" ? (demasiadas && orSinParentesis(sqlRef.current) ? T.orSinParentesis : T.nFilas(r.values.length, referencia.values.length))
       : c.motivo === "orden" ? T.orden
       : T.valores;
     setVeredicto({ ok: false, texto: msg });
@@ -79,8 +93,8 @@ export default function Terminal({ levelId, levelNumber, onDone, onExit }: Props
   }
 
   function siguientePaso() {
+    setContinuacion(sqlRef.current);
     setPaso((p) => p + 1);
-    sqlRef.current = "";
     setOutcome(null);
     setVeredicto(null);
     setAyudas(0);
@@ -100,7 +114,7 @@ export default function Terminal({ levelId, levelNumber, onDone, onExit }: Props
           </svg>
         </button>
         <div className="cs-barra__titulo">
-          <span>{levelId === "bonus" ? "Bonus" : `Pista ${levelNumber} de 6`}</span>
+          <span>{levelId === "bonus" ? "Bonus" : levelId === "caso0" ? "Caso 0" : `Pista ${levelNumber} de ${PISTA_IDS.length}`}</span>
           <h1>{T.titulo(nivel.titulo.replace(/^[^·]*·\s*/, ""))}</h1>
         </div>
         <div className="cs-barra__meta">
@@ -125,9 +139,16 @@ export default function Terminal({ levelId, levelNumber, onDone, onExit }: Props
           <section className="cs-ventana cs-ventana--terminal">
             <div className="cs-ventana__titulo">{T.titulo(nivel.titulo.replace(/^[^·]*·\s*/, ""))}</div>
             <p className="cs-mision"><strong>{T.mision}:</strong> {tarea.mision}</p>
-            <SqlEditor key={`${levelId}-${paso}`} initial={tarea.inicio} onChange={cambio} onRun={ejecutar} label="Editor de SQL" />
+            <SqlEditor key={`${levelId}-${paso}`} ref={editorRef} initial={inicial} onChange={cambio} onRun={ejecutar} label="Editor de SQL" />
+            <div className="cs-simbolos" role="group" aria-label="Insertar símbolo">
+              {SIMBOLOS.map((s) => (
+                <button key={s} type="button" className="cs-btn cs-btn--claro cs-simbolo" onClick={() => editorRef.current?.insertText(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
             <div className="cs-acciones">
-              <button type="button" className="cs-btn cs-btn--verde" onClick={ejecutar} data-testid="ejecutar" disabled={resuelto}>{T.ejecutar}</button>
+              <button type="button" className="cs-btn cs-btn--verde cs-btn--ejecutar" onClick={ejecutar} data-testid="ejecutar" disabled={resuelto}>{T.ejecutar}</button>
               <button type="button" className="cs-btn cs-btn--claro" onClick={pedirAyuda} disabled={ayudas >= tarea.ayudas.length || resuelto}>
                 {T.pista} <small>{T.pistaCosto}</small>
               </button>

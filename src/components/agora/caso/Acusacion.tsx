@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CASO } from "@/lib/agora/content/caso";
+import { CASO, SOSPECHOSOS } from "@/lib/agora/content/caso";
 import { useLevelClock } from "@/lib/agora/course/use-level-clock";
 import { useAgoraProgress } from "@/lib/agora/progress-context";
-import { NIVELES } from "@/lib/agora/caso/niveles";
+import { NIVELES, PISTA_IDS } from "@/lib/agora/caso/niveles";
 import type { LevelOutcome } from "@/components/agora/course/LevelFinish";
 import { BitBubble } from "./Bit";
 
@@ -15,6 +15,13 @@ export const esCulpable = (txt: string) => {
   const w = normaliza(txt).split(" ");
   return w.includes("leo") && w.includes("duarte");
 };
+// Nombres de pila de los 5 sospechosos: si alguien escribe solo uno (sin
+// apellido), no revela ni arriesga nada — así que tampoco cuenta como intento.
+const NOMBRES_PILA = SOSPECHOSOS.map((s) => normaliza(s.nombre).split(" ")[0]);
+const esSoloNombrePila = (txt: string) => {
+  const w = normaliza(txt).split(" ").filter(Boolean);
+  return w.length === 1 && NOMBRES_PILA.includes(w[0]);
+};
 
 export default function Acusacion({ onDone, onExit }: { onDone: (o: LevelOutcome) => void; onExit: () => void }) {
   const clock = useLevelClock();
@@ -24,11 +31,12 @@ export default function Acusacion({ onDone, onExit }: { onDone: (o: LevelOutcome
   const [ayudas, setAyudas] = useState(0);
   const [msg, setMsg] = useState("");
   const [ok, setOk] = useState(false);
-  const pistas = ["reporte", "testigos", "gafetes", "patron", "cruzar-pistas"].filter((id) => progress.courses.caso.levels[id]);
+  const pistas = PISTA_IDS.filter((id) => progress.courses.caso.levels[id]);
 
   function acusar(e: React.FormEvent) {
     e.preventDefault();
     if (!nombre.trim()) return setMsg(A.vacio);
+    if (esSoloNombrePila(nombre)) return setMsg(A.soloNombre);
     if (esCulpable(nombre)) {
       setOk(true);
       setMsg(A.bien);
@@ -75,7 +83,14 @@ export default function Acusacion({ onDone, onExit }: { onDone: (o: LevelOutcome
           {ok && (
             <div className="cs-desbloqueo">
               <p>{A.final}</p>
-              <button type="button" className="cs-btn cs-btn--verde" data-testid="continuar" onClick={() => onDone({ stars, hintsUsed: clock.hints, elapsedSeconds: clock.elapsed() })}>{A.continuar}</button>
+              <button
+                type="button"
+                className="cs-btn cs-btn--verde"
+                data-testid="continuar"
+                onClick={() => onDone({ stars, hintsUsed: clock.hints, elapsedSeconds: clock.elapsed(), failedAttempts: intentos })}
+              >
+                {A.continuar}
+              </button>
             </div>
           )}
         </section>

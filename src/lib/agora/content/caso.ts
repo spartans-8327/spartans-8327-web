@@ -30,14 +30,17 @@ export const CASO = {
     texto: "La noche antes de la final desaparece el robot campeón del pit 3. Todos los sospechosos tenían gafete. Los datos no mienten.",
     abrir: "ABRIR EXPEDIENTE",
     como: "¿CÓMO SE JUEGA?",
-    rango: (n: number) => `Detective en formación · Rango: Novato · ${n} / 7 pistas`,
+    // n = pistas resueltas, total = PISTA_IDS.length (misma fuente para
+    // portada, modal y tablero, así nunca salen números distintos entre sí).
+    rangoAbierto: (n: number, total: number, rango: string) => `Detective en formación · Rango: ${rango} · ${n} / ${total} pistas`,
+    rangoCerrado: (rango: string) => `Caso cerrado · Rango: ${rango}`,
     detalle: "14+ años · ~68 min · no necesitas saber SQL",
     comoTitulo: "Cómo se juega",
-    comoPasos: [
+    comoPasos: (total: number) => [
       "Cada pista es una misión: escribes una consulta SQL en la terminal y pulsas EJECUTAR.",
       "Si el resultado es el que busca el Agente Bit, se desbloquea una pista y se agrega al tablero.",
       "Si te atoras, PISTA te da una ayuda (cuesta 10 XP). Abre el Manual para repasar la sintaxis.",
-      "Cuando tengas las 5 pistas, ¡acusa al culpable!",
+      `Cuando tengas las ${total} pistas, ¡acusa al culpable!`,
     ],
     cerrar: "Entendido",
   },
@@ -71,6 +74,7 @@ export const CASO = {
     resultado: "Resultado",
     filas: (n: number, ms: number) => `${n} fila${n === 1 ? "" : "s"} · ${ms} ms`,
     sinFilas: "La consulta no devolvió filas.",
+    orSinParentesis: "Tu resultado tiene filas de más. ¿Usaste OR sin paréntesis? Agrupa así: (condición OR condición) AND el resto.",
     ejecutaPrimero: "Pulsa EJECUTAR para ver el resultado.",
     cargando: "Cargando la base de datos del evento…",
     errorCarga: "No se pudo cargar la base de datos. Revisa tu conexión.",
@@ -97,10 +101,11 @@ export const CASO = {
     ayudas: ["Repasa la pista 5: ¿quién estaba dentro del pit 3 con la cámara apagada?", "Esa persona entró a las 22:41 y salió a las 22:49. Tiene gafete azul.", "Su nombre empieza con «L» y es voluntario."],
     mal: "Esa persona tiene coartada o no estaba ahí cuando la cámara se apagó. Revisa tus pistas.",
     vacio: "Escribe un nombre.",
+    soloNombre: "Escribe nombre y apellido.",
     bien: "¡Correcto! Leo Duarte estuvo dentro del pit 3 de 22:41 a 22:49, justo cuando desapareció el robot y con la cámara apagada.",
     final: "Con su gafete azul, Leo pudo entrar sin llamar la atención. Pero ¿trabajaba solo? Hay un bonus para descubrir quién lo planeó.",
     continuar: "Cerrar el caso →",
     sinPistas: "Te faltan pistas: termina las pistas anteriores primero.",
   },
-  victoria: { verCertificado: "Ver mi certificado", verTablero: "Tablero" },
+  victoria: { verCertificado: "Ver mi certificado", verTablero: "Tablero", irBonus: "Ir al bonus →" },
 };

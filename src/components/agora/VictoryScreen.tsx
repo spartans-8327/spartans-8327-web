@@ -12,12 +12,17 @@ export type VictoryScreenProps = {
   xpEarned: number;
   elapsedSeconds: number;
   hintsUsed: number;
+  /** Intentos fallidos que bajaron las estrellas (p. ej. acusaciones equivocadas); omitir si no aplica o es 0. */
+  failedAttempts?: number;
   /** Nombre de la insignia si este resultado la desbloqueó justo ahora; si no, omitir. */
   newBadgeLabel?: string;
   /** Si no hay siguiente nivel (este era el último del curso), omitir — el botón no se muestra. */
   onNextLevel?: () => void;
   /** Texto del botón de arriba si no es "Siguiente nivel" (p. ej. "Ver mi certificado" en el último nivel). */
   nextLabel?: string;
+  /** Botón adicional opcional entre el principal y "Repetir" (p. ej. "Ir al bonus" en Expediente 8327). */
+  extraLabel?: string;
+  onExtra?: () => void;
   onRetry: () => void;
 };
 
@@ -38,9 +43,12 @@ export default function VictoryScreen({
   xpEarned,
   elapsedSeconds,
   hintsUsed,
+  failedAttempts,
   newBadgeLabel,
   onNextLevel,
   nextLabel,
+  extraLabel,
+  onExtra,
   onRetry,
 }: VictoryScreenProps) {
   const t = useTranslations("agora.victoria");
@@ -96,6 +104,12 @@ export default function VictoryScreen({
               <span className="agora-victoria__botin-valor">{hintsUsed}</span>
               <span>{t("pistasUsadas", { n: hintsUsed })}</span>
             </div>
+            {!!failedAttempts && (
+              <div className="agora-victoria__botin-fila">
+                <span className="agora-victoria__botin-valor">{failedAttempts}</span>
+                <span>{t("intentosFallidos", { n: failedAttempts })}</span>
+              </div>
+            )}
             {newBadgeLabel && (
               <div className="agora-victoria__botin-fila agora-victoria__botin-fila--insignia">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -128,10 +142,17 @@ export default function VictoryScreen({
               </svg>
             </button>
           )}
-          <button type="button" className="agora-victoria__boton agora-victoria__boton--secundario" onClick={onRetry}>
-            {t("repetir")}
-            <span>{t("repetirAyuda")}</span>
-          </button>
+          {onExtra && extraLabel && (
+            <button type="button" className="agora-victoria__boton agora-victoria__boton--secundario" onClick={onExtra}>
+              {extraLabel}
+            </button>
+          )}
+          {stars < 3 && (
+            <button type="button" className="agora-victoria__boton agora-victoria__boton--secundario" onClick={onRetry}>
+              {t("repetir")}
+              <span>{t("repetirAyuda")}</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

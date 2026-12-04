@@ -23,6 +23,8 @@
 }
 .cs-btn small { opacity: .85; font-size: .75rem; }
 .cs-btn--verde { background: #2f9e4a; }
+/* Mismo verde accesible que el botón PROBAR de Talos, solo para EJECUTAR. */
+.cs-btn.cs-btn--ejecutar { background: #1f7a38; }
 .cs-btn--rojo { background: #d7141a; }
 .cs-btn--claro { background: var(--cs-ventana); color: #1a0c2e; }
 .cs-btn--grande { min-height: 54px; font-size: 1.35rem; padding: 0 26px; }
@@ -107,8 +109,16 @@
 .cs-ventana__titulo { background: var(--cs-azul); color: #fff; font-weight: 900; padding: 6px 10px; font-size: .95rem; }
 .cs-mision { margin: 0; font-weight: 800; }
 .cs-editor { border: 3px solid #1a0c2e; background: #fffdf5; min-height: 120px; }
+.cs-simbolos { display: none; gap: 6px; flex-wrap: wrap; margin: 6px 0 0; }
+.cs-simbolo { min-width: 42px; padding: 0 10px; font-family: var(--ag-f-terminal), ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; }
 .cs-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .cs-atajo { font-size: .75rem; font-weight: 800; color: #6a5a9a; }
+/* Pantallas táctiles: el atajo de teclado no aplica, pero sí ayuda tener
+   botones para los símbolos que cuestan más trabajo de teclear. */
+@media (hover: none) and (pointer: coarse) {
+  .cs-simbolos { display: flex; }
+  .cs-atajo { display: none; }
+}
 .cs-ayudas { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cs-ayudas li { background: #fff3c4; border: 2px solid #e0a800; border-radius: 8px; padding: 6px 10px; font-weight: 800; }
 .cs-resultado { display: flex; flex-direction: column; gap: 6px; }

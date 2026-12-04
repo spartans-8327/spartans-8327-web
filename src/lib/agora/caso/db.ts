@@ -51,6 +51,7 @@ function traducirError(msg: string): string {
   if (m) return `No existe la columna «${m[1]}». Revisa el esquema para ver los nombres exactos.`;
   m = /ambiguous column name: (\S+)/i.exec(msg);
   if (m) return `La columna «${m[1]}» está en más de una tabla: escribe tabla.columna.`;
+  if (/misuse of aggregate/i.test(msg)) return "Para filtrar grupos usa HAVING, no WHERE.";
   m = /near "([^"]*)": syntax error/i.exec(msg);
   if (m) return `Hay un error de escritura cerca de «${m[1]}». Revisa comas, comillas y palabras clave.`;
   if (/incomplete input/i.test(msg)) return "La consulta está incompleta. ¿Falta algo al final?";
@@ -58,9 +59,38 @@ function traducirError(msg: string): string {
   return msg;
 }
 
+/** Primera palabra de la consulta (sin comentarios), para detectar errores de escritura en SELECT. */
+function primeraPalabra(sql: string): string {
+  const sinComentarios = sql.replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ").trim();
+  return (/^[A-Za-z]+/.exec(sinComentarios) ?? [""])[0];
+}
+
+/** Distancia de edición (Levenshtein) entre dos cadenas. */
+function distancia(a: string, b: string): number {
+  const dp: number[][] = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+/** true si la primera palabra se parece a SELECT (typo) sin serlo ya. */
+function pareceSelect(sql: string): boolean {
+  const palabra = primeraPalabra(sql).toLowerCase();
+  if (!palabra || palabra === "select") return false;
+  return palabra.length >= 4 && palabra.length <= 8 && distancia(palabra, "select") <= 2;
+}
+
 export function runQuery(db: Database, sql: string): RunOutcome {
   if (!sql.trim() || !sql.replace(/--[^\n]*/g, "").trim()) return { ok: false, error: "Escribe una consulta primero." };
-  if (!esConsultaSegura(sql)) return { ok: false, error: "Solo puedes hacer consultas de lectura: una sola sentencia que empiece con SELECT." };
+  if (!esConsultaSegura(sql)) {
+    const base = "Solo puedes hacer consultas de lectura: una sola sentencia que empiece con SELECT.";
+    return { ok: false, error: pareceSelect(sql) ? `${base} ¿Quisiste decir SELECT?` : base };
+  }
   const t0 = performance.now();
   try {
     const res = db.exec(sql)[0];
